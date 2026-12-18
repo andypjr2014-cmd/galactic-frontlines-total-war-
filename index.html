@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Galactic Frontlines: Total War — Build 4.9 Visual Detail Pass</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10191d;color:#e9eee7;font:13px system-ui,Arial}#view{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;overscroll-behavior:contain}#hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:10px;gap:8px}.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.panel{background:linear-gradient(180deg,#263436ed,#10191bed);border:1px solid #82928a;border-radius:5px;padding:8px 11px;box-shadow:0 3px 12px #0008}.title{font-weight:950;letter-spacing:1.4px;color:#e4d6ae}.muted{color:#b8c4bd;font-size:11px}button{pointer-events:auto;border:1px solid #a1a987;background:linear-gradient(#5c704f,#293a30);color:#f5f0df;border-radius:4px;padding:9px 12px;font-weight:800;font-size:11px;touch-action:manipulation}button:active,button.active{background:linear-gradient(#c28b43,#76542e);border-color:#f5cb7c}.spacer{flex:1}#bottom{display:flex;justify-content:space-between;align-items:end;gap:8px}#controls{pointer-events:auto;max-width:min(520px,66vw);max-height:58vh;overflow-y:auto;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-end;scrollbar-width:thin}#controls button{flex:1 1 30%;min-width:82px}#baseResources{flex-basis:100%}#status{font-weight:750;color:#f0c77e}#help{max-width:360px;line-height:1.4}#toast{position:fixed;z-index:100;top:76px;left:50%;transform:translateX(-50%);display:none;background:#18251fee;border:1px solid #d5a65f;padding:9px 14px;border-radius:5px;z-index:4}#introLabel{position:fixed;inset:0;z-index:5;pointer-events:none;padding:9vh 7vw;background:linear-gradient(90deg,#02090dcc,transparent 75%);transition:opacity 1.4s}.introLogo{font-size:clamp(27px,5vw,54px);font-weight:1000;letter-spacing:.16em;color:#e9e4d1;text-shadow:0 3px 20px #000}.introSub{font-size:11px;letter-spacing:.35em;color:#8fd5dc;margin-top:9px}.introLine{position:absolute;left:7vw;bottom:12vh;font-size:10px;letter-spacing:.22em;color:#e4c78e}#commandUI{position:fixed;inset:0;z-index:10;pointer-events:auto;background:linear-gradient(90deg,#061018d9 0%,#06101880 32%,transparent 67%)}.commandBrand{position:absolute;left:30px;top:25px;text-shadow:0 2px 12px #000}.brandTitle{font-size:clamp(20px,3vw,34px);font-weight:1000;letter-spacing:.12em;color:#eee8d5}.brandSub{font-size:9px;letter-spacing:.22em;color:#9bc9cc;margin-top:5px}.commandNav{position:absolute;left:30px;top:26%;width:min(310px,45vw);pointer-events:auto;z-index:12}.navEyebrow,.pageKicker{font-size:9px;letter-spacing:.25em;color:#9acbd0;margin-bottom:12px}.commandNav button{display:flex;justify-content:space-between;align-items:center;width:100%;margin:5px 0;padding:14px 15px;text-align:left;letter-spacing:.12em;font-size:12px;background:linear-gradient(90deg,#172d39ed,#101b25d9);border:1px solid #68858a;border-left:3px solid #d1a35c;border-radius:2px;box-shadow:0 4px 16px #0008}.commandNav button span{color:#d7b477;font-size:10px}.commandNav button.quickStart{background:linear-gradient(90deg,#8a6232,#49351f);border-color:#e4bd78;border-left:3px solid #ffe0a0;color:#fff4dc;font-size:13px;box-shadow:0 0 18px #d49b4b44}.commandNav button.quickStart span{color:#ffe0a0}.navFooter{border-top:1px solid #6c8583;margin-top:17px;padding-top:12px;color:#a8bbb8;font-size:9px;line-height:1.8;letter-spacing:.12em}.pagePanel{display:none;position:absolute;left:50%;top:50%;transform:translate(-15%,-50%);width:min(460px,48vw);padding:24px;background:linear-gradient(145deg,#142936ed,#07131beF);border:1px solid #82a6a4;box-shadow:0 15px 60px #000b;pointer-events:auto}.pagePanel.open{display:block}#pageTitle{font-size:clamp(20px,3vw,32px);font-weight:950;letter-spacing:.08em;color:#f0e8d3;margin:8px 0 12px}#pageText{font-size:13px;line-height:1.6;color:#c0d0cc;min-height:54px}#pagePanel button{margin:14px 7px 0 0;min-width:145px}.commandHint{position:absolute;right:25px;bottom:22px;color:#d4d8c8;font-size:9px;letter-spacing:.2em;text-shadow:0 2px 8px #000}.secondary{background:linear-gradient(#34444a,#17232a);border-color:#72858a}@media(max-width:600px){.commandBrand{left:14px;top:12px}.commandNav{left:14px;top:22%;width:min(260px,66vw)}.commandNav button{padding:11px 10px;font-size:10px}.pagePanel{left:50%;top:auto;bottom:12%;transform:translateX(-50%);width:90vw;padding:16px}.commandHint{right:12px;bottom:8px;font-size:8px}.navFooter{font-size:8px}.introLine{bottom:9vh}}@media(max-width:600px){#controls{max-height:42vh;max-width:none}#controls button{flex:1 1 30%;min-width:76px}#hud{padding:6px}.panel{padding:7px 8px}#bottom{flex-direction:column;align-items:stretch}#controls{max-width:none;display:flex;flex-wrap:wrap}#controls button{flex:1}#help{max-width:none}.muted{font-size:10px}}
+
+#mapSelect{display:none;position:fixed;inset:0;z-index:30;overflow:auto;background:radial-gradient(ellipse at 72% 18%,#23434c 0%,#0b1720 48%,#050b11 100%);padding:clamp(14px,3vw,34px);pointer-events:auto}
+#mapSelect.open{display:block}.mapHeader{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}.mapEyebrow{font-size:10px;letter-spacing:.28em;color:#8dd7d5}.mapHeading{font-size:clamp(24px,4vw,42px);font-weight:1000;letter-spacing:.08em;color:#f1ead7;margin:7px 0}.mapSub{color:#b4c7c4;font-size:12px;max-width:650px;line-height:1.5}.mapGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1100px}.mapCard{position:relative;overflow:hidden;text-align:left;padding:0;border:1px solid #59777a;background:#10212a;border-radius:5px;min-height:180px;display:flex;flex-direction:column}.mapCard.selected{border:2px solid #e7bb70;box-shadow:0 0 0 2px #e7bb7033,0 0 24px #e7bb7040}.mapArt{height:112px;position:relative;overflow:hidden;background:linear-gradient(145deg,#586c4c,#182c2d)}.mapArt:before,.mapArt:after{content:'';position:absolute;border-radius:50%;filter:blur(1px);opacity:.85}.mapArt:before{width:65%;height:90%;left:-8%;top:34%;background:#879276;transform:rotate(-18deg)}.mapArt:after{width:55%;height:80%;right:-8%;top:42%;background:#344d43;transform:rotate(20deg)}.mapArt.basin{background:linear-gradient(140deg,#6b7958,#304e4d 55%,#18333a)}.mapArt.ash{background:linear-gradient(140deg,#9a6548,#493d3b 52%,#1c292d)}.mapArt.frost{background:linear-gradient(140deg,#a9c7ca,#557e8b 55%,#203b4b)}.mapArt.foundry{background:linear-gradient(140deg,#4c6570,#263a48 55%,#101e2b)}.mapArt.passage{background:linear-gradient(90deg,#39484a 0 28%,#9aa6a0 28% 34%,#172b32 34% 66%,#9aa6a0 66% 72%,#39484a 72%)}.mapArt.passage:before{width:100%;height:12px;left:0;top:44%;border-radius:0;background:#d3b77d;filter:none}.mapArt.passage:after{width:18%;height:100%;right:41%;top:0;border-radius:0;background:#1a3037;filter:none}.mapArt .mapLine{position:absolute;left:15%;right:15%;top:53%;height:3px;background:#9ed9d3aa;transform:rotate(-12deg);box-shadow:0 0 12px #9ed9d3}.mapArt .mapNode{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffd58b;box-shadow:0 0 12px #ffd58b;left:52%;top:45%}.mapInfo{padding:12px 14px}.mapName{font-size:14px;font-weight:950;letter-spacing:.1em;color:#f0e8d6}.mapMeta{font-size:10px;color:#8fc8c9;letter-spacing:.12em;margin-top:4px}.mapDesc{font-size:11px;color:#bdc9c4;line-height:1.45;margin-top:7px}.mapBottom{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px;max-width:1100px;padding:15px;background:#101e27eF;border:1px solid #526c70}.setupField{display:flex;flex-direction:column;gap:5px;min-width:130px}.setupField label{font-size:9px;color:#91c8c9;letter-spacing:.16em}.setupField select{background:#182b33;color:#f1ead7;border:1px solid #71898a;border-radius:3px;padding:9px;font-weight:700}.mapActions{margin-left:auto;display:flex;gap:8px}.mapActions button{min-width:130px;padding:12px}.mapStart{background:linear-gradient(#b88748,#684725);border-color:#f0c47a}.mapFoot{font-size:9px;color:#9eafaa;letter-spacing:.12em;margin-top:12px;max-width:1100px}@media(max-width:650px){.mapGrid{grid-template-columns:1fr}.mapCard{min-height:160px}.mapArt{height:90px}.mapHeader{flex-direction:column}.mapBottom{align-items:stretch}.setupField{min-width:calc(50% - 8px);flex:1}.mapActions{width:100%;margin:6px 0 0}.mapActions button{flex:1}}
+
+
+#armoryScreen,#debugScreen{display:none;position:fixed;inset:0;z-index:45;overflow:auto;background:radial-gradient(ellipse at 75% 10%,#23414b 0%,#0a1720 52%,#04090e 100%);padding:clamp(14px,3vw,32px);pointer-events:auto}
+#armoryScreen.open,#debugScreen.open{display:block}.armTop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;max-width:1180px;margin:0 auto 18px}.armKicker{color:#8fd1d0;letter-spacing:.24em;font-size:10px}.armTitle{font-size:clamp(26px,4vw,42px);font-weight:1000;letter-spacing:.08em;margin:5px 0;color:#f1e8d5}.armSub{color:#b7c8c4;max-width:760px;line-height:1.5;font-size:12px}.armLayout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:16px;max-width:1180px;margin:auto}.armGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}.armCard{display:block;text-align:left;min-height:106px;padding:13px;background:linear-gradient(145deg,#1b333c,#0b171e);border:1px solid #526f72;border-left:3px solid #c49b5e;border-radius:3px}.armCard.selected{border-color:#e6bd78;box-shadow:0 0 0 1px #e6bd7866;background:linear-gradient(145deg,#34433c,#111c22)}.armType{font-size:9px;color:#8fd1d0;letter-spacing:.18em}.armName{font-size:14px;font-weight:950;color:#f1e8d5;margin:5px 0}.armBrief{font-size:10px;color:#b7c5bf;line-height:1.4}.armDetail{padding:18px;background:linear-gradient(145deg,#1b3038ed,#08131bed);border:1px solid #789294;min-height:260px}.armDetail h2{margin:6px 0 10px;font-size:22px;color:#f2e8d2}.armDetail p{color:#c0d0ca;line-height:1.55;font-size:12px}.armStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:15px}.armStat{padding:9px;background:#071219;border:1px solid #3d5b60}.armStat b{display:block;color:#e9c27e;font-size:15px}.armStat span{font-size:9px;color:#9db5b1;letter-spacing:.12em}.armTag{display:inline-block;margin:3px 4px 3px 0;padding:4px 7px;border:1px solid #607a79;color:#b8d4cb;font-size:9px;letter-spacing:.08em}.armFoot{max-width:1180px;margin:14px auto;color:#90aaa5;font-size:10px;line-height:1.5}.debugBox{max-width:1000px;margin:22px auto;padding:16px;background:#0b171eee;border:1px solid #668486}.debugGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.debugMetric{padding:10px;background:#14252b;border:1px solid #39565a;color:#c5d5ce;font-size:11px}.debugMetric b{display:block;color:#e7c27c;font-size:18px;margin-top:4px}.debugLog{white-space:pre-wrap;overflow-wrap:anywhere;background:#050c11;padding:12px;color:#9ed1c4;font:11px ui-monospace,monospace;max-height:260px;overflow:auto}
+@media(max-width:700px){.armLayout{grid-template-columns:1fr}.armGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.armDetail{min-height:0}.armTop{flex-direction:column}.debugGrid{grid-template-columns:1fr}}
+
+
+/* Art-of-War-inspired tactical HUD */
+#hud{padding:8px;gap:7px}.awTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:linear-gradient(180deg,#1d3030ee,#0a1518ee);border:1px solid #778a78;border-bottom:3px solid #b58a4d;padding:7px 10px;box-shadow:0 4px 18px #0009;pointer-events:auto}.awBrand{font-weight:1000;letter-spacing:.13em;color:#e6d4ad;margin-right:8px}.resourceChip{padding:5px 9px;background:#091518;border:1px solid #536c68;color:#e4d8bb;font-weight:900;font-size:11px}.resourceChip b{color:#f3c879}.awBottom{display:flex;justify-content:space-between;align-items:end;gap:8px;pointer-events:none}.awBottom>*{pointer-events:auto}.awCommands{background:linear-gradient(180deg,#1c3032f2,#091317f5);border:1px solid #71867b;border-top:2px solid #bd9559;padding:7px;max-width:min(440px,48vw);max-height:25vh;overflow:auto;display:flex;gap:5px;flex-wrap:wrap;align-content:flex-start;border-radius:4px;backdrop-filter:blur(8px)}.awCommands button{min-width:78px;flex:1 1 28%;border-radius:2px;padding:8px 9px}.awTabs{display:flex;gap:5px;width:100%;padding-bottom:5px;border-bottom:1px solid #526a67}.awTabs button{flex:1!important;min-width:0!important;padding:8px 5px;font-size:9px}.awCommands [data-section]{display:none}.awCommands[data-active="orders"] [data-section="orders"],.awCommands[data-active="camera"] [data-section="camera"],.awCommands[data-active="build"] [data-section="build"],.awCommands[data-active="troops"] [data-section="troops"]{display:flex}.awCommands .sectionHead{display:none!important}.awSelected{min-width:180px;max-width:26vw;background:linear-gradient(180deg,#263b3bF0,#0c171bf5);border:1px solid #71867b;border-left:3px solid #c39a5d;padding:9px 11px}.awSelected strong{color:#f0d39b;letter-spacing:.1em}.awMini{width:112px;height:76px;border:1px solid #8a9a87;background:radial-gradient(circle at 52% 48%,#71846a 0 10%,#344a3d 11% 33%,#1b2c2c 34% 100%);position:relative;overflow:hidden;box-shadow:0 3px 12px #0008}.awMini:before{content:'';position:absolute;left:8%;top:46%;width:84%;height:2px;background:#b4a276;transform:rotate(-22deg)}.awMini:after{content:'TACTICAL MAP';position:absolute;bottom:3px;left:5px;font-size:7px;letter-spacing:.16em;color:#d7d9bd}.selectRect{position:fixed;z-index:20;border:1px solid #9ce7d8;background:#79d7c322;pointer-events:none;display:none;box-shadow:0 0 10px #78d9cf66}
+@media(max-width:650px){#hud{padding:5px;gap:4px}.awTop{gap:4px;padding:5px 6px}.awBrand{width:auto;flex:1 0 100%;font-size:9px}.resourceChip{padding:4px 6px;font-size:9px}.awBottom{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:5px;align-items:end}.awSelected{grid-column:1/2;grid-row:1;max-width:none;min-width:0;width:100%;padding:6px 8px;font-size:9px}.awMini{grid-column:2;grid-row:1;width:68px;height:54px}.awCommands{grid-column:1/3;grid-row:2;max-width:none;width:100%;max-height:17vh;padding:5px;gap:4px}.awCommands button{min-width:0;padding:7px 5px;font-size:9px}.awTabs button{font-size:8px;padding:7px 3px}.awSelected .muted{font-size:9px}}
+
+/* Build 4.3 — polished military RTS presentation inspired by Art of War 3. */
+:root{color-scheme:dark}
+.panel,.awSelected,.awCommands,.resourceChip{border-radius:2px!important;border:1px solid #87918a!important;box-shadow:0 4px 14px #0009,inset 0 1px #ffffff18!important;background:linear-gradient(180deg,#39433eeF 0%,#1b2524f2 48%,#101817f5 100%)!important}
+button{border-radius:2px!important;border-color:#a6a58c!important;background:linear-gradient(180deg,#71805b 0%,#46563e 48%,#27352c 100%)!important;box-shadow:inset 0 1px #ffffff25,0 2px 5px #0008!important;text-shadow:0 1px 2px #000b}
+button:active,button.active{background:linear-gradient(180deg,#d0a45c,#8c632e)!important;border-color:#f4d18d!important}
+.awTop{filter:drop-shadow(0 3px 8px #0009)}
+.awBrand{letter-spacing:.16em!important;text-shadow:0 2px 5px #000}
+.resourceChip{font-size:10px!important;letter-spacing:.12em}
+#status{letter-spacing:.1em;text-shadow:0 1px 3px #000}
+.mapCard,.armCard{border-radius:2px!important;box-shadow:0 5px 18px #0008}
+
+
+/* Build 4.4.2: fixed-height, independently swipe-scrollable production dock on mobile. */
+.awCommands{
+  max-height:48vh;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  align-content:flex-start;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+  scrollbar-width:thin;
+}
+.awTabs{
+  position:sticky;
+  top:0;
+  z-index:8;
+  flex:0 0 100%;
+  background:linear-gradient(180deg,#1c3032 0%,#142426 100%);
+  padding-top:2px;
+}
+@media(max-width:650px){
+  .awBottom{grid-template-rows:auto minmax(0,42vh);}
+  .awCommands{
+    height:42vh;
+    min-height:120px;
+    max-height:42vh;
+    width:100%;
+    min-width:0;
+    overflow-y:scroll;
+    overflow-x:hidden;
+    overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-y;
+    align-content:flex-start;
+    align-items:flex-start;
+    flex:0 0 auto;
+    padding-bottom:18px;
+    scrollbar-width:thin;
+  }
+  .awCommands button{flex:0 0 auto;}
+  .awTabs{position:sticky;top:0;z-index:20;flex:0 0 100%;}
+}
+
+/* Build 4.5: keep the production dock scrollable on touch screens. */
+#controls.awCommands{
+  height: min(42vh, 390px) !important;
+  min-height: 150px;
+  max-height: min(42vh, 390px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  align-content: flex-start !important;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y !important;
+  scrollbar-width: thin;
+  flex: 0 1 auto;
+}
+#controls.awCommands > button,
+#controls.awCommands > [data-section]{
+  flex-shrink: 0 !important;
+}
+#controls.awCommands > button{
+  min-height: 36px;
+}
+#controls.awCommands .awTabs{
+  flex: 0 0 100%;
+}
+@media(max-width:650px){
+  #controls.awCommands{
+    width: min(100%, 520px);
+    max-width: 100%;
+    height: 39vh !important;
+    min-height: 145px;
+    max-height: 39vh !important;
+    padding-bottom: 18px;
+    touch-action: pan-y !important;
+  }
+  #controls.awCommands > button{
+    min-width: 0;
+    flex: 0 0 calc(33.333% - 5px) !important;
+    padding: 8px 4px;
+    font-size: 9px;
+  }
+  #controls.awCommands .awTabs button{
+    flex: 1 1 0 !important;
+  }
+}
+
+
+/* Build 4.7: destructible structures, match results, AI base pressure and production spawn fixes. */
+.commandNav button.sandboxStart{
+  display:flex;justify-content:space-between;align-items:center;width:100%;
+  margin:5px 0;padding:14px 15px;text-align:left;letter-spacing:.12em;
+  font-size:12px;background:linear-gradient(90deg,#1d493e,#102b29);
+  border:1px solid #76b99b;border-left:3px solid #8be0b0;border-radius:2px;
+  box-shadow:0 0 18px #4bd69b22;color:#e9fff1;
+}
+.commandNav button.sandboxStart span{color:#9ff0b9;font-size:10px}
+.awTop{
+  background:linear-gradient(180deg,#273b3bF5,#10191cf5)!important;
+  border:1px solid #8d9e91!important;border-bottom:3px solid #c49a5b!important;
+  box-shadow:0 5px 20px #000b,inset 0 1px #ffffff22!important;
+}
+.resourceChip{
+  min-width:92px;text-align:center;
+  background:linear-gradient(180deg,#182725,#080f12)!important;
+  border:1px solid #778a7c!important;
+  box-shadow:inset 0 1px #ffffff18,0 2px 8px #0008;
+}
+.awCommands{
+  background:linear-gradient(180deg,#263b3bf5,#0b1418f7)!important;
+  border:1px solid #8b9a8c!important;border-top:3px solid #c59b5e!important;
+  box-shadow:0 8px 22px #000b,inset 0 1px #ffffff20!important;
+}
+.awCommands button[data-build]{
+  min-height:68px;
+  background:linear-gradient(145deg,#43534e,#172522 70%,#0c1718)!important;
+  border:1px solid #82948a!important;
+  box-shadow:inset 0 1px #ffffff22,0 3px 8px #0008!important;
+  text-shadow:0 1px 3px #000;
+}
+.awCommands button[data-build]:active{
+  background:linear-gradient(145deg,#967342,#3c3325)!important;
+  border-color:#f1c77e!important;
+}
+.awCommands button:disabled{filter:grayscale(.55);opacity:.5}
+#sandboxBadge{display:none;color:#a8f0bd;font-weight:950;letter-spacing:.13em}
+#hud.sandbox #sandboxBadge{display:inline-block}
+@media(max-width:650px){
+ .awCommands button[data-build]{min-height:58px;padding:7px 4px;font-size:8px}
+ .resourceChip{min-width:0}
+}
+
+
+#matchResult{display:none;position:fixed;inset:0;z-index:10000;background:rgba(3,10,13,.86);align-items:center;justify-content:center;text-align:center;padding:24px;backdrop-filter:blur(7px)}
+#matchResult .resultPanel{border:1px solid #c6a66c;background:linear-gradient(145deg,#17282b,#091316);padding:30px 36px;max-width:460px;width:100%;box-shadow:0 20px 80px #000a;color:#f2e4c6}
+#matchResult h1{font-size:clamp(28px,7vw,48px);letter-spacing:.12em;margin:0 0 12px}
+#matchResult p{color:#b8c6c2;line-height:1.5}
+#matchResult button{margin-top:12px;padding:12px 22px;background:#b89961;color:#101719;border:0;font-weight:900;letter-spacing:.1em}
+</style>
+
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#172629">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+</head>
+<body>
+<div id="matchResult"><div class="resultPanel"><h1 id="matchResultTitle">VICTORY</h1><p id="matchResultText">Enemy command HQ destroyed.</p><button id="matchRestart" type="button">RETURN TO BATTLE</button></div></div>
+<canvas id="view"></canvas><div id="toast"></div><input id="assetInput" type="file" accept=".glb,.png,.jpg,.jpeg,.webp" multiple hidden>
+<div id="introLabel"><div class="introLogo">GALACTIC FRONTLINES</div><div class="introSub">FRONTIER COMMAND NETWORK</div><div class="introLine">INCOMING TRANSMISSION · ESTABLISHING COMMAND LINK</div></div>
+<div id="commandUI" style="display:none"><div class="commandBrand"><div class="brandTitle">GALACTIC FRONTLINES</div><div class="brandSub">INTERSTELLAR COMMAND · MACALLAN-CLASS CARRIER</div></div><div class="commandNav"><div class="navEyebrow">COMMAND OPERATIONS</div><button id="quickStart" class="quickStart">START GAME <span>DEPLOY</span></button><button id="sandboxStart" class="sandboxStart">SANDBOX MODE <span>∞ SUPPLIES</span></button><button data-page="campaign">CAMPAIGN <span>01</span></button><button data-page="skirmish">SKIRMISH <span>02</span></button><button data-page="multiplayer">MULTIPLAYER <span>03</span></button><button data-page="space">SPACE BATTLES <span>04</span></button><button data-page="armory">ARMORY <span>05</span></button><button data-page="options">OPTIONS <span>06</span></button><div class="navFooter">FLEET STATUS: STANDBY<br>THEATER: FRONTIER SPACE</div></div><div id="pagePanel" class="pagePanel"><div class="pageKicker">COMMAND BRIEFING</div><div id="pageTitle">WELCOME, COMMANDER</div><div id="pageText">The fleet is standing by. Select an operation to begin.</div><button id="pageAction">ENTER BATTLEFIELD</button><button id="pageBack" class="secondary">BACK TO COMMAND</button></div><div class="commandHint">SELECT AN OPERATION · TOUCH OR CLICK</div></div>
+<div id="armoryScreen" aria-label="Fleet armory"><div class="armTop"><div><div class="armKicker">GALACTIC FRONTLINES · EQUIPMENT REGISTRY</div><div class="armTitle">FLEET ARMORY</div><div class="armSub">Inspect the currently modeled battlefield roster. Select a unit to view its role, equipment profile, and gameplay statistics. Entries marked prototype are present as battlefield units; future categories are not falsely listed as deployed.</div></div><button id="armoryClose" class="secondary">RETURN TO COMMAND</button></div><div class="armLayout"><div id="armoryGrid" class="armGrid"></div><section id="armoryDetail" class="armDetail"><div class="armType">UNIT DOSSIER</div><h2>SELECT A UNIT</h2><p>Choose an entry from the fleet registry to inspect its details.</p></section></div><div class="armFoot">REGISTRY STATUS: CURRENT BUILD ROSTER ONLY · Additional infantry, aircraft, and specialist vehicles can be added in later updates.</div></div>
+<div id="debugScreen" aria-label="Developer diagnostics"><div class="armTop"><div><div class="armKicker">DEVELOPER TOOLS · LIVE BATTLEFIELD TELEMETRY</div><div class="armTitle">DEBUG MONITOR</div><div class="armSub">Live unit counts, health, coordinates, queued orders, and AI target information. This panel reports game state; it does not connect to or read your Chrome browser.</div></div><button id="debugClose" class="secondary">CLOSE DEBUG</button></div><div class="debugBox"><div class="debugGrid"><div class="debugMetric">FRIENDLY UNITS<b id="dbgFriendly">—</b></div><div class="debugMetric">HOSTILE UNITS<b id="dbgHostile">—</b></div><div class="debugMetric">SELECTED UNIT<b id="dbgSelected">None</b></div><div class="debugMetric">ACTIVE PROJECTILES<b id="dbgShots">—</b></div></div><h3>UNIT TELEMETRY</h3><div id="debugLog" class="debugLog">Waiting for battlefield telemetry…</div></div></div>
+<div id="hud" style="display:none"><div class="awTop"><div class="awBrand">GALACTIC FRONTLINES // FIELD COMMAND</div><div class="resourceChip">SUPPLIES <b id="baseResources">1200</b></div><div class="resourceChip">FORCES <b id="unitCount">12</b></div><div class="resourceChip">MODE <b id="modeLabel">SKIRMISH</b> <span id="sandboxBadge">SANDBOX</span></div><div class="spacer"></div><button id="debugToggle">DEBUG</button><button id="assetImportBtn">IMPORT ASSETS</button><button id="reset">RESET</button><button id="home">MENU</button></div><div class="spacer"></div><div class="awBottom"><div class="awSelected"><strong id="status">SELECT A UNIT</strong><div class="muted" id="selectionInfo">Swipe battlefield to pan with momentum · pinch to zoom · tap units to select.</div><div class="muted">Select multiple units, then tap terrain to move or an enemy to attack.</div></div><div class="awMini"></div><div class="awCommands" id="controls"><div style="flex-basis:100%;font-size:10px;letter-spacing:.16em;color:#d6bd88;font-weight:950;padding:3px;border-bottom:1px solid #607579">COMMANDS & CONSTRUCTION</div><button id="groupSelect">GROUP SELECT: OFF</button><button id="move">MOVE</button><button id="attack">ATTACK</button><button id="rotate">CAMERA RESET</button><button id="zoomIn">ZOOM +</button><button id="zoomOut">ZOOM −</button><button id="panLeft">◀</button><button id="panUp">▲</button><button id="panDown">▼</button><button id="panRight">▶</button><div style="flex-basis:100%;font-size:10px;letter-spacing:.16em;color:#d6bd88;font-weight:950;padding:5px 3px 1px;border-top:1px solid #607579" data-section="troops">INFANTRY · PRODUCTION</div><button data-troop="Frontier Rifleman" data-section="troops">RIFLEMAN · 85</button><button data-troop="Heavy Gunner" data-section="troops">HEAVY GUNNER · 145</button><button data-troop="Rocket Specialist" data-section="troops">ROCKET SPECIALIST · 165</button><button data-troop="Combat Medic" data-section="troops">COMBAT MEDIC · 125</button><button data-troop="Recon Scout" data-section="troops">RECON SCOUT · 115</button><div style="flex-basis:100%;font-size:10px;letter-spacing:.16em;color:#8fd5dc;font-weight:950;padding:5px 3px 1px;border-top:1px solid #607579">BASE BUILDING</div><button data-build="HQ">HQ · 500</button><button data-build="Power">POWER · 150</button><button data-build="Barracks">BARRACKS · 250</button><button data-build="Turret">TURRET · 200</button><button data-build="Vehicle Factory">VEHICLE FACTORY · 350</button><button data-build="Aircraft Hangar">AIRCRAFT HANGAR · 400</button><button data-build="Titan Foundry">TITAN FOUNDRY · 600</button><button data-build="Shipyard">SHIPYARD · 700</button><button data-build="Armory">ARMORY · 300</button><button data-build="Radar">RADAR · 225</button><button data-build="Shield Generator">SHIELD · 375</button><button data-build="Repair Bay">REPAIR BAY · 325</button><button data-build="Refinery">REFINERY · 275</button><button data-build="Artillery">ARTILLERY · 450</button></div></div></div><div class="selectRect" id="selectRect"></div>
+
+<div id="mapSelect" aria-label="Battlefield selection">
+ <div class="mapHeader"><div><div class="mapEyebrow">GALACTIC FRONTLINES · THEATER COMMAND</div><div class="mapHeading">SELECT BATTLEFIELD</div><div class="mapSub">Choose a theater, configure the opposing force, and deploy. Each theater has its own terrain palette, strategic landmarks, and battlefield atmosphere.</div></div><button id="mapClose" class="secondary">BACK TO COMMAND</button></div>
+ <div class="mapGrid">
+  <button class="mapCard selected" data-map="basin"><div class="mapArt basin"><i class="mapLine"></i><i class="mapNode"></i></div><div class="mapInfo"><div class="mapName">FRONTIER BASIN</div><div class="mapMeta">TEMPERATE · OPEN TERRAIN · VERY LARGE</div><div class="mapDesc">A broad frontier valley split by a shallow river, with rocky ridges and several open approach lanes.</div></div></button>
+  <button class="mapCard" data-map="ash"><div class="mapArt ash"><i class="mapLine"></i><i class="mapNode"></i></div><div class="mapInfo"><div class="mapName">ASHEN DIVIDE</div><div class="mapMeta">VOLCANIC · BROKEN RIDGES · VERY LARGE</div><div class="mapDesc">A scorched basin of dark stone, rust-colored ground, and jagged formations that break up long sightlines.</div></div></button>
+  <button class="mapCard" data-map="frost"><div class="mapArt frost"><i class="mapLine"></i><i class="mapNode"></i></div><div class="mapInfo"><div class="mapName">FROSTLINE EXPANSE</div><div class="mapMeta">ARCTIC · ICE FIELDS · VERY LARGE</div><div class="mapDesc">A cold, open world with frozen channels, pale rock shelves, and scattered ice formations.</div></div></button>
+  <button class="mapCard" data-map="foundry"><div class="mapArt foundry"><i class="mapLine"></i><i class="mapNode"></i></div><div class="mapInfo"><div class="mapName">IRONFALL FOUNDRY</div><div class="mapMeta">INDUSTRIAL · HARD COVER · VERY LARGE</div><div class="mapDesc">An abandoned frontier production zone with dark metal structures, service corridors, and industrial debris.</div></div></button>
+  <button class="mapCard" data-map="passage"><div class="mapArt passage"><i class="mapLine"></i><i class="mapNode"></i></div><div class="mapInfo"><div class="mapName">GALACTIC PASSAGEWAY</div><div class="mapMeta">CHOKEPOINT · THREE DEFENSE WALLS · LARGE</div><div class="mapDesc">A narrow strategic corridor through three massive fortified walls. The enemy base lies beyond the passage; break through the central gate to reach it.</div></div></button>
+  <button class="mapCard" data-map="asteroid"><div class="mapArt ash"><i class="mapLine"></i><i class="mapNode"></i></div><div class="mapInfo"><div class="mapName">SHATTERED ASTEROID BELT</div><div class="mapMeta">DEEP SPACE · DEBRIS LANES · VERY LARGE</div><div class="mapDesc">A field of drifting rock formations leaves a broad central route and narrow flanking passages.</div></div></button>
+  <button class="mapCard" data-map="drydock"><div class="mapArt foundry"><i class="mapLine"></i><i class="mapNode"></i></div><div class="mapInfo"><div class="mapName">ORBITAL SHIPYARD DRYDOCK</div><div class="mapMeta">ORBITAL INDUSTRIAL ZONE · CENTRAL OBJECTIVE</div><div class="mapDesc">A giant repair scaffold and industrial platform dominate the center of this orbital theater.</div></div></button>
+  <button class="mapCard" data-map="nebula"><div class="mapArt frost"><i class="mapLine"></i><i class="mapNode"></i></div><div class="mapInfo"><div class="mapName">NEBULA ION STORM</div><div class="mapMeta">DEEP SPACE · LOW VISIBILITY · VERY LARGE</div><div class="mapDesc">Dense ion clouds create obscured routes and shifting sensor conditions.</div></div></button>
+  <button class="mapCard" data-map="gravity"><div class="mapArt basin"><i class="mapLine"></i><i class="mapNode"></i></div><div class="mapInfo"><div class="mapName">TWIN-SUN GRAVITY WELL</div><div class="mapMeta">DEEP SPACE · HAZARDOUS CENTER · VERY LARGE</div><div class="mapDesc">A bright stellar hazard and orbital debris rings divide the battlefield into outer approach lanes.</div></div></button>
+  <button class="mapCard" data-map="canyon"><div class="mapArt ash"><i class="mapLine"></i><i class="mapNode"></i></div><div class="mapInfo"><div class="mapName">CANYON LANDING ZONE</div><div class="mapMeta">PLANETARY · MESA LANES · VERY LARGE</div><div class="mapDesc">Three broad canyon routes run between tall red-rock mesas, with open landing areas for dropships.</div></div></button>
+  <button class="mapCard" data-map="archipelago"><div class="mapArt frost"><i class="mapLine"></i><i class="mapNode"></i></div><div class="mapInfo"><div class="mapName">ARCHIPELAGO NAVAL STRAIT</div><div class="mapMeta">PLANETARY · ISLANDS & BRIDGES · VERY LARGE</div><div class="mapDesc">Scattered armored islands and narrow crossings create important chokepoints between ocean channels.</div></div></button>
+ </div>
+ <div class="mapBottom">
+  <div class="setupField"><label for="aiCount">AI OPPONENTS</label><select id="aiCount"><option value="1">1 opponent</option><option value="2" selected>2 opponents</option><option value="3">3 opponents</option><option value="4">4 opponents</option></select></div>
+  <div class="setupField"><label for="aiDifficulty">AI DIFFICULTY</label><select id="aiDifficulty"><option value="easy">Recruit</option><option value="standard" selected>Veteran</option><option value="hard">Elite</option></select></div>
+  <div class="setupField"><label for="battleSize">BATTLE SIZE</label><select id="battleSize"><option value="standard" selected>Standard forces</option><option value="large">Large engagement</option></select></div>
+  <div class="mapActions"><button id="mapBack" class="secondary">CANCEL</button><button id="deployBattle" class="mapStart">DEPLOY FORCES</button></div>
+ </div>
+ <div class="mapFoot">SKIRMISH SETUP · MAP PREVIEW AND ENVIRONMENT VARIANTS · AI FORCE SETTINGS</div>
+</div>
+
+<script>
+// If the 3D module fails before it can attach its controls, explain why instead of leaving Start silently unresponsive.
+window.addEventListener('load',()=>{if(!window.__gf3dReady){const t=document.querySelector('#toast');t.textContent='3D engine is still loading. Check your connection if this message remains.';t.style.display='block'}});
+window.addEventListener('error',e=>{
+  const t=document.querySelector('#toast');
+  if(t){t.textContent='3D startup error: '+(e.message||'unknown error');t.style.display='block';}
+});
+window.addEventListener('unhandledrejection',e=>{
+  const t=document.querySelector('#toast');
+  if(t){t.textContent='3D startup error: '+String(e.reason||'module failed');t.style.display='block';}
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const canvas=document.querySelector('#view');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.85));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.sortObjects=true;renderer.info.autoReset=true;
+const MAP_SCALE=1.7;const scene=new THREE.Scene();scene.background=new THREE.Color(0x788b89);scene.fog=new THREE.Fog(0x788b89,145,360);
+const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,250);
+let target=new THREE.Vector3(0,0,0),radius=66,azimuth=Math.PI/4,elevation=.78;
+function updateCamera(){camera.position.set(target.x+radius*Math.sin(azimuth)*Math.cos(elevation),target.y+radius*Math.sin(elevation),target.z+radius*Math.cos(azimuth)*Math.cos(elevation));camera.lookAt(target)}updateCamera();
+scene.add(new THREE.HemisphereLight(0xe4edf2,0x283126,1.38));const sun=new THREE.DirectionalLight(0xffe5c2,3.35);sun.position.set(-42,58,34);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-105;sun.shadow.camera.right=105;sun.shadow.camera.top=105;sun.shadow.camera.bottom=-105;sun.shadow.bias=-0.00018;sun.shadow.normalBias=0.035;sun.shadow.radius=3;scene.add(sun);const skyFill=new THREE.DirectionalLight(0x91bfd7,.88);skyFill.position.set(30,24,-38);scene.add(skyFill);const warmBounce=new THREE.DirectionalLight(0xd8c49a,.28);warmBounce.position.set(8,12,42);scene.add(warmBounce);
+const mat=(color,roughness=.8,metalness=.1)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const groundMat=mat(0x52634a),rockMat=mat(0x606b67),waterMat=mat(0x28566a,.35,.25),metal=mat(0x58645f,.48,.55),dark=mat(0x202b2d,.65,.35),armor=mat(0x7c877d,.55,.35),gold=mat(0xc18b48,.5,.45),glass= new THREE.MeshStandardMaterial({color:0x78c4d4,emissive:0x1d6578,metalness:.6,roughness:.2});
+// Procedural PBR fallback: tiled mineral/grit variation gives the battlefield a less plastic surface.
+function makeSurfaceTexture(size=256,kind='albedo'){
+ const c=document.createElement('canvas');c.width=c.height=size;const ctx=c.getContext('2d'),im=ctx.createImageData(size,size);
+ let seed=kind==='roughness'?9173:4319;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){const i=(y*size+x)*4,n=(rnd()-.5)*(kind==='albedo'?30:80);if(kind==='roughness'){const v=Math.max(90,Math.min(255,205+n));im.data[i]=im.data[i+1]=im.data[i+2]=v;}else{const streak=Math.sin((x+y*.27)*.11)*7+Math.sin((x-y*.13)*.037)*4;const grit=(rnd()-.5)*13;im.data[i]=Math.max(0,Math.min(255,108+n+streak+grit));im.data[i+1]=Math.max(0,Math.min(255,121+n+streak+grit));im.data[i+2]=Math.max(0,Math.min(255,88+n*.7+streak*.55+grit*.7));}im.data[i+3]=255;}
+ ctx.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(18,18);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());if(kind==='albedo')t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+const groundTexture=makeSurfaceTexture(768,'albedo'),groundRoughness=makeSurfaceTexture(768,'roughness');groundMat.map=groundTexture;groundMat.roughnessMap=groundRoughness;groundMat.bumpMap=groundRoughness;groundMat.bumpScale=.32;groundMat.roughness=.96;groundMat.needsUpdate=true;
+// Subtle micro-surface relief makes armor and structures read as manufactured metal rather than flat plastic.
+for(const m of [metal,dark,armor]){m.bumpMap=groundRoughness;m.bumpScale=.075;m.needsUpdate=true;}rockMat.roughness=.98;rockMat.bumpMap=groundRoughness;rockMat.bumpScale=.22;rockMat.needsUpdate=true;
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(320,320),groundMat);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const terrainGroup=new THREE.Group();terrainGroup.scale.setScalar(MAP_SCALE);scene.add(terrainGroup);const terrainProps=[];
+// Instanced ground cover: small gravel and low grass silhouettes add scale without thousands of draw calls.
+{
+ const seedRand=(n)=>{const v=Math.sin(n*91.731+17.23)*43758.5453;return v-Math.floor(v)};
+ const pebbleGeo=new THREE.DodecahedronGeometry(.16,0),pebbleMat=new THREE.MeshStandardMaterial({color:0x77796c,roughness:1});
+ const pebbles=new THREE.InstancedMesh(pebbleGeo,pebbleMat,520),dummy=new THREE.Object3D();let pi=0;
+ for(let i=0;i<520;i++){const x=-48+seedRand(i+3)*96,z=-48+seedRand(i+803)*96;if(Math.abs(x)<9&&Math.abs(z)<16)continue;dummy.position.set(x,.11,z);const sc=.45+seedRand(i+1403)*1.5;dummy.scale.set(sc,sc*(.35+seedRand(i+1903)*.35),sc);dummy.rotation.set(seedRand(i+2403),seedRand(i+2903)*6,seedRand(i+3403));dummy.updateMatrix();pebbles.setMatrixAt(pi++,dummy.matrix)}pebbles.count=pi;pebbles.castShadow=true;pebbles.receiveShadow=true;terrainGroup.add(pebbles);
+ const bladeGeo=new THREE.ConeGeometry(.055,.48,4),bladeMat=new THREE.MeshStandardMaterial({color:0x526347,roughness:1});const grass=new THREE.InstancedMesh(bladeGeo,bladeMat,720);let gi=0;
+ for(let i=0;i<720;i++){const x=-47+seedRand(i+4003)*94,z=-47+seedRand(i+4803)*94;if(Math.abs(x)<11&&Math.abs(z)<18||Math.abs(z+19)<5)continue;dummy.position.set(x,.22,z);const sc=.35+seedRand(i+5603)*.85;dummy.scale.set(sc,sc,sc);dummy.rotation.set(0,seedRand(i+6403)*Math.PI,0);dummy.updateMatrix();grass.setMatrixAt(gi++,dummy.matrix)}grass.count=gi;grass.castShadow=false;grass.receiveShadow=true;terrainGroup.add(grass);
+}
+
+// Build 4.3: RTS battlefield detail pass. Instancing adds visual richness while
+// keeping draw calls low enough for mobile browsers. Main deployment lanes stay clear.
+{
+ const rand=(n)=>{const v=Math.sin(n*127.13+81.7)*43758.5453;return v-Math.floor(v)};
+ const stoneGeo=new THREE.DodecahedronGeometry(.22,0);
+ const stoneMats=[mat(0x65675d,1,.02),mat(0x77776a,1,.01),mat(0x4c5752,1,.04)];
+ for(let k=0;k<stoneMats.length;k++){
+  const batch=new THREE.InstancedMesh(stoneGeo,stoneMats[k],420),o=new THREE.Object3D();let n=0;
+  for(let i=0;i<420;i++){
+   const x=-50+rand(i+100+k*900)*100,z=-48+rand(i+300+k*900)*96;
+   if((Math.abs(x)<12&&Math.abs(z)<18)||(Math.abs(z+19)<4.5))continue;
+   const size=.35+rand(i+500+k*900)*1.15;o.position.set(x,.12+size*.07,z);o.scale.set(size,size*(.35+rand(i+700+k*900)*.5),size*(.7+rand(i+900+k*900)*.5));o.rotation.set(rand(i+1100)*.6,rand(i+1300)*6,rand(i+1500)*.35);o.updateMatrix();batch.setMatrixAt(n++,o.matrix);
+  }
+  batch.count=n;batch.castShadow=true;batch.receiveShadow=true;terrainGroup.add(batch);
+ }
+ // Small scrub clusters add scale cues and break up empty ground at the map edges.
+ const shrubGeo=new THREE.ConeGeometry(.24,.72,5),shrubMat=mat(0x354b35,1,0);
+ const shrubs=new THREE.InstancedMesh(shrubGeo,shrubMat,520),dummy=new THREE.Object3D();let si=0;
+ for(let i=0;i<520;i++){
+  const x=-49+rand(i+2300)*98,z=-47+rand(i+2700)*94;
+  if((Math.abs(x)<13&&Math.abs(z)<19)||(Math.abs(z+19)<5))continue;
+  const h=.35+rand(i+3100)*.9;dummy.position.set(x,h*.48,z);dummy.scale.set(.55+rand(i+3500)*.8,h,.55+rand(i+3900)*.8);dummy.rotation.y=rand(i+4300)*Math.PI;dummy.updateMatrix();shrubs.setMatrixAt(si++,dummy.matrix);
+ }
+ shrubs.count=si;shrubs.castShadow=true;terrainGroup.add(shrubs);
+ // Scattered low-profile field crates and reinforced barriers provide readable cover.
+ const crateMat=mat(0x555b50,.88,.12),crateEdge=mat(0x262f2c,.72,.28),markMat=mat(0xb08b4c,.62,.28);
+ for(let i=0;i<22;i++){
+  const x=-43+rand(i+5100)*86,z=-40+rand(i+5500)*80;
+  if((Math.abs(x)<15&&Math.abs(z)<19)||(Math.abs(z+19)<7))continue;
+  const w=.65+rand(i+5900)*.8,d=.65+rand(i+6300)*.8;
+  const c=box(terrainGroup,w,.65,d,crateMat,x,.34,z);c.rotation.y=rand(i+6700)*Math.PI;
+  box(terrainGroup,w+.08,.10,d+.08,crateEdge,x,.69,z).rotation.y=c.rotation.y;
+  if(i%2===0)box(terrainGroup,.12,.04,d*.72,markMat,x,.75,z).rotation.y=c.rotation.y;
+ }
+}
+
+// Blender + Poly Haven import bridge: Blender exports GLB models; Poly Haven PBR maps
+// can be selected from the device and applied to the battlefield's ground material.
+const gltfLoader=new GLTFLoader(),textureLoader=new THREE.TextureLoader(),importedAssetGroup=new THREE.Group();scene.add(importedAssetGroup);let importedAssetCount=0;
+const assetInput=document.querySelector('#assetInput'),assetButton=document.querySelector('#assetImportBtn');
+assetButton.addEventListener('click',()=>assetInput.click());
+assetInput.addEventListener('change',async()=>{
+ const files=[...(assetInput.files||[])];if(!files.length)return;let modelCount=0,textureCount=0;
+ for(const file of files){const lower=file.name.toLowerCase();
+  if(lower.endsWith('.glb')){try{const buffer=await file.arrayBuffer();gltfLoader.parse(buffer,'',g=>{const root=g.scene;root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.roughness=Math.max(.28,o.material.roughness??.7);o.material.needsUpdate=true;}}});const bounds=new THREE.Box3().setFromObject(root),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3()),maxDim=Math.max(size.x,size.y,size.z)||1;root.scale.setScalar(5.5/maxDim);root.position.set((22+(importedAssetCount%3)*7)*MAP_SCALE,0,(13+Math.floor(importedAssetCount/3)*7)*MAP_SCALE);root.position.addScaledVector(center,-5.5/maxDim);importedAssetGroup.add(root);importedAssetCount++;modelCount++;toast('Blender model imported: '+file.name);},err=>toast('Could not load '+file.name+': '+(err?.message||'invalid GLB')));}catch(e){toast('Could not read model '+file.name);}}
+  else if(/\.(png|jpe?g|webp)$/i.test(lower)){const url=URL.createObjectURL(file);textureLoader.load(url,tex=>{tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(18,18);tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());if(/rough|rgh/i.test(lower)){groundMat.roughnessMap=tex;}else if(/normal|nrm/i.test(lower)){groundMat.normalMap=tex;groundMat.normalScale.set(.55,.55);}else if(/ao|ambient/i.test(lower)){groundMat.aoMap=tex;}else{tex.colorSpace=THREE.SRGBColorSpace;groundMat.map=tex;}groundMat.needsUpdate=true;textureCount++;toast('PBR texture applied: '+file.name);URL.revokeObjectURL(url);},undefined,()=>{URL.revokeObjectURL(url);toast('Could not load texture '+file.name);});}
+ }
+ if(modelCount||textureCount)toast('Asset import complete · '+modelCount+' Blender model(s), '+textureCount+' texture(s)');assetInput.value='';
+});
+// Fine suspended dust motes provide subtle depth in the low sunlight; disabled in the command bridge.
+const dustCount=260,dustPositions=new Float32Array(dustCount*3);for(let i=0;i<dustCount;i++){dustPositions[i*3]=(Math.random()-.5)*180;dustPositions[i*3+1]=.5+Math.random()*8;dustPositions[i*3+2]=(Math.random()-.5)*180;}
+const dustGeo=new THREE.BufferGeometry();dustGeo.setAttribute('position',new THREE.BufferAttribute(dustPositions,3));const dustField=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xd9c7a0,size:.16,transparent:true,opacity:.24,depthWrite:false,sizeAttenuation:true}));dustField.visible=false;scene.add(dustField);
+
+const grid=new THREE.GridHelper(180,90,0x9aa78c,0x71806e);grid.position.y=.015;grid.material.transparent=true;grid.material.opacity=.035;grid.visible=false;scene.add(grid);
+// Battlefield terrain: low rock ridges, scattered boulders, and a shallow water channel.
+function box(parent,w,h,d,material,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+for(let i=0;i<17;i++){const x=-39+(i*17%77),z=-33+((i*29)%67);if(Math.abs(x)<8&&Math.abs(z)<8)continue;const r=1.3+(i%4)*.55;const b=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),rockMat);b.position.set(x,r*.48,z);b.rotation.set(i*.31,i*.67,i*.19);b.castShadow=true;b.receiveShadow=true;terrainGroup.add(b);terrainProps.push(b)}
+const stream=new THREE.Mesh(new THREE.BoxGeometry(100,.12,5.5),waterMat);stream.position.set(0,.04,-19);stream.receiveShadow=true;terrainGroup.add(stream);
+for(let i=0;i<18;i++){let x=-43+i*5;const bank=box(scene,4,.65,1.2,rockMat,x,.22,-22.6);bank.rotation.y=.1*(i%3);terrainGroup.add(bank);terrainProps.push(bank)}
+// Map-specific visual landmarks are grouped so each selected theater can be switched cleanly.
+const mapDressing=new THREE.Group();mapDressing.scale.setScalar(MAP_SCALE);scene.add(mapDressing);
+function clearMapDressing(){while(mapDressing.children.length){const o=mapDressing.children[0];mapDressing.remove(o);if(o.geometry)o.geometry.dispose();if(o.material&&o.material!==rockMat){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}}}
+function buildMapDressing(key){clearMapDressing();
+ const treeMat=mat(key==='frost'?0x8daeb4:key==='ash'?0x4a3934:0x334c3c),metalMap=mat(0x35434a,.55,.65),iceMat=new THREE.MeshStandardMaterial({color:0x9bd2dc,roughness:.28,metalness:.22,transparent:true,opacity:.82});
+ if(key==='basin'){for(let i=0;i<12;i++){const x=-38+(i*19%76),z=-34+(i*13%68);const ridge=new THREE.Mesh(new THREE.ConeGeometry(2.2+(i%3),3.5+(i%4),5),rockMat);ridge.position.set(x,1.25,z);ridge.rotation.z=(i%2?.12:-.12);mapDressing.add(ridge)}}
+ if(key==='ash'){for(let i=0;i<18;i++){const x=-40+(i*23%80),z=-36+(i*17%72);const spire=new THREE.Mesh(new THREE.ConeGeometry(1.0+(i%3)*.45,3.5+(i%4)*1.2,5),treeMat);spire.position.set(x,1.8,z);spire.rotation.z=(i%2?.18:-.18);mapDressing.add(spire)}groundMat.color.setHex(0x57423a);scene.fog.color.setHex(0x80675c);scene.background.setHex(0x80675c);stream.visible=false}
+ if(key==='frost'){for(let i=0;i<20;i++){const x=-42+(i*21%84),z=-36+(i*19%72);const shard=new THREE.Mesh(new THREE.ConeGeometry(.8+(i%3)*.5,3.0+(i%4)*.8,5),iceMat);shard.position.set(x,1.4,z);shard.rotation.z=(i%2?.15:-.15);mapDressing.add(shard)}groundMat.color.setHex(0x9ab4b6);scene.fog.color.setHex(0xb4c9cc);scene.background.setHex(0xb4c9cc);stream.visible=true;stream.material=waterMat;waterMat.color.setHex(0x6babbc)}
+ if(key==='foundry'){for(let i=0;i<14;i++){const x=-38+(i*17%76),z=-34+(i*23%68);const block=new THREE.Mesh(new THREE.BoxGeometry(3+(i%3),1.5+(i%4),2.5+(i%2),),metalMap);block.position.set(x,.8+(i%4)*.3,z);block.rotation.y=(i%4)*.4;mapDressing.add(block)}groundMat.color.setHex(0x414d50);scene.fog.color.setHex(0x69777b);scene.background.setHex(0x69777b);stream.visible=false}
+ if(key==='passage'){groundMat.color.setHex(0x555e59);scene.fog.color.setHex(0x89999a);scene.background.setHex(0x89999a);stream.visible=false;buildGalacticPassageway()}
+ if(key==='basin'){groundMat.color.setHex(0x52634a);scene.fog.color.setHex(0x9aa8a2);scene.background.setHex(0x9aa8a2);stream.visible=true;waterMat.color.setHex(0x28566a)}
+ // Keep distant formations readable: the old close fog washed the entire theater into a flat grey haze.
+ scene.fog.near=key==='frost'?125:145;scene.fog.far=key==='frost'?330:390;
+ addBattlefieldDetail(key);
+ addSpecialTheaterDressing(key);
+}
+
+// Additional orbital and planetary theaters. Geometry is deliberately lightweight and deterministic.
+function addSpecialTheaterDressing(key){
+ const add=(geo,material,x,y,z,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=true;o.receiveShadow=true;mapDressing.add(o);return o};
+ const solid=(color,metalness=.2,roughness=.72)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
+ const darkSteel=solid(0x27343b,.72,.48),steel=solid(0x60717a,.72,.42),rock=solid(0x555b5d,.08,.98),sand=solid(0x9b6043,.02,.96),water=solid(0x123d55,.35,.28);
+ if(key==='asteroid'){
+  groundMat.color.setHex(0x111c28);scene.background.setHex(0x07101c);scene.fog.color.setHex(0x101b2a);stream.visible=false;
+  for(let i=0;i<46;i++){const a=i*2.399963,r=13+(i%7)*5.1,x=Math.cos(a)*r,z=Math.sin(a)*r;const size=1.1+(i%5)*.72;const o=add(new THREE.DodecahedronGeometry(size,1),rock,x,.1,z);o.scale.set(1+(i%3)*.16,.62+(i%4)*.13,.88+(i%2)*.2);o.rotation.set(i*.17,i*.31,i*.11)}
+  // Clear central shipping lane is intentionally left open.
+ }
+ if(key==='drydock'){
+  groundMat.color.setHex(0x182832);scene.background.setHex(0x09131c);scene.fog.color.setHex(0x263c49);stream.visible=false;
+  for(let x=-23;x<=23;x+=11){const beam=add(new THREE.BoxGeometry(.75,2.1,62),steel,x,1.05,0);beam.rotation.y=.08}
+  for(let z=-25;z<=25;z+=10){add(new THREE.BoxGeometry(58,.85,.8),darkSteel,0,2.2,z);add(new THREE.BoxGeometry(58,.18,.24),new THREE.MeshStandardMaterial({color:0x42b9d0,emissive:0x14566b}),0,2.7,z)}
+  add(new THREE.BoxGeometry(17,1.5,13),darkSteel,0,.8,0);add(new THREE.BoxGeometry(10,.35,8),steel,0,1.72,0);
+  for(let i=0;i<8;i++){const x=-25+(i%4)*16,z=-22+Math.floor(i/4)*44;add(new THREE.CylinderGeometry(1.15,1.35,3.4,10),solid(0x9a713d,.5,.55),x,1.7,z)}
+ }
+ if(key==='nebula'){
+  groundMat.color.setHex(0x17172e);scene.background.setHex(0x090d22);scene.fog.color.setHex(0x292044);stream.visible=false;
+  const cloudMat=new THREE.MeshBasicMaterial({color:0x754bb3,transparent:true,opacity:.17,depthWrite:false});const cyanMat=new THREE.MeshBasicMaterial({color:0x27a9c6,transparent:true,opacity:.13,depthWrite:false});
+  for(let i=0;i<13;i++){const x=-38+(i*29%76),z=-34+(i*19%68),r=7+(i%4)*3;const o=add(new THREE.SphereGeometry(r,18,12),i%2?cloudMat:cyanMat,x,-2+(i%3),z);o.scale.set(1.5,.18,1);}
+  for(let i=0;i<24;i++){const x=-46+(i*37%92),z=-44+(i*23%88);add(new THREE.SphereGeometry(.12+(i%3)*.08,8,6),new THREE.MeshBasicMaterial({color:0x9bdfff}),x,1+(i%4),z)}
+ }
+ if(key==='gravity'){
+  groundMat.color.setHex(0x171b2b);scene.background.setHex(0x080d1a);scene.fog.color.setHex(0x151d31);stream.visible=false;
+  const starMat=new THREE.MeshBasicMaterial({color:0xffb84e});const glowMat=new THREE.MeshBasicMaterial({color:0xff8b35,transparent:true,opacity:.16,depthWrite:false});
+  add(new THREE.SphereGeometry(5.5,28,20),starMat,0,2,0);add(new THREE.SphereGeometry(9,24,16),glowMat,0,2,0);
+  for(let r of [15,22,30,38]){const ring=add(new THREE.TorusGeometry(r,.12,6,100),new THREE.MeshBasicMaterial({color:0xb88d58,transparent:true,opacity:.55}),0,.25,0,Math.PI/2,0,0);ring.scale.y=.72}
+  for(let i=0;i<26;i++){const a=i*2.399,r=18+(i%4)*5,x=Math.cos(a)*r,z=Math.sin(a)*r;add(new THREE.DodecahedronGeometry(.45+(i%3)*.3,0),rock,x,.35,z)}
+ }
+ if(key==='canyon'){
+  groundMat.color.setHex(0x9b6245);scene.background.setHex(0xc08b69);scene.fog.color.setHex(0xc08b69);stream.visible=false;
+  for(let lane=0;lane<3;lane++){const x=-29+lane*29;for(let side of [-1,1]){const mesa=add(new THREE.BoxGeometry(12,7+(lane%2)*2,112),sand,x+side*11,3.2,0,0,(side*0.035),0);mesa.material=solid(side===1?0x744b3b:0x8d5941,.02,.98);const cap=add(new THREE.BoxGeometry(13,1.1,113),rock,x+side*11,7.1,0);cap.material=solid(0x553f37,.02,.98)}}
+  for(let i=0;i<18;i++){const x=-43+(i*17%86),z=-48+(i*31%96);if(Math.abs(x)<6)continue;add(new THREE.DodecahedronGeometry(.7+(i%4)*.5,0),rock,x,.5,z)}
+ }
+ if(key==='archipelago'){
+  groundMat.color.setHex(0x123f59);scene.background.setHex(0x0b2639);scene.fog.color.setHex(0x1c5366);stream.visible=false;
+  const islandMat=solid(0x53634d,.05,.98),baseMat=solid(0x59666a,.62,.62);
+  const islands=[[-31,-28],[-8,-31],[22,-25],[35,2],[10,27],[-20,30],[-38,5],[0,0]];
+  islands.forEach(([x,z],i)=>{const r=i===7?8:5+(i%3)*1.3;const land=add(new THREE.CylinderGeometry(r*.88,r*1.25,2.4,7),islandMat,x,1.15,z);land.rotation.y=i*.42;add(new THREE.CylinderGeometry(r*.75,r*.9,.55,7),baseMat,x,2.5,z);if(i!==7){const fort=add(new THREE.BoxGeometry(2.8,1.8,2.8),darkSteel,x,3.5,z);fort.rotation.y=i*.3}});
+  const bridgeMat=solid(0x68777a,.72,.5);for(let i=0;i<6;i++){const a=islands[i],b=islands[(i+1)%7];const dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);const bridge=add(new THREE.BoxGeometry(2.1,.55,len),bridgeMat,(a[0]+b[0])/2,2.05,(a[1]+b[1])/2);bridge.rotation.y=Math.atan2(dx,dz)}
+ }
+}
+
+// Build 2.6: battlefield dressing pass. Each theater gets its own recognizable terrain language.
+function addBattlefieldDetail(key){
+ const rand=(n)=>{let x=Math.sin(n*127.1+key.length*311.7)*43758.5453;return x-Math.floor(x)};
+ const make=(geo,color,rough=.9,metalness=.02)=>{const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,roughness:rough,metalness}));m.castShadow=true;m.receiveShadow=true;mapDressing.add(m);return m};
+ const boxD=(w,h,d,c,x,y,z,ry=0)=>{const o=make(new THREE.BoxGeometry(w,h,d),c,.86,.08);o.position.set(x,y,z);o.rotation.y=ry;return o};
+ const rockC=key==='ash'?0x51443e:key==='frost'?0x819da2:key==='foundry'?0x3b4749:0x626c5b;
+ for(let i=0;i<34;i++){const x=-44+rand(i+1)*88,z=-43+rand(i+71)*86;if(Math.abs(x)<7&&Math.abs(z)<7)continue;const r=.35+rand(i+141)*1.15;const o=make(new THREE.DodecahedronGeometry(r,0),rockC,.98);o.position.set(x,.12+rand(i+211)*.18,z);o.scale.y=.28+rand(i+281)*.32;o.rotation.set(rand(i+351),rand(i+421)*6,rand(i+491));}
+ if(key==='basin'){
+  // Frontier settlement blocks, antenna masts and pockets of conifer forest.
+  for(let i=0;i<7;i++){const x=-34+i*11,z=(i%2?-31:30);boxD(5.2,2.5,4.2,0x69756a,x,1.25,z,(i%3)*.25);boxD(5.5,.22,4.5,0x333f3a,x,2.62,z);boxD(.22,3.5,.22,0x4c5c55,x+1.7,4.25,z-1.2);}
+  // Individual conifers with tapered trunks, roots, layered boughs and varied crowns.
+  for(let i=0;i<28;i++){const x=-43+rand(i+800)*86,z=-42+rand(i+900)*84;if(Math.abs(z+19)<8||(Math.abs(x)<9&&Math.abs(z)<9))continue;const h=5.4+rand(i+940)*3.1,r=.24+rand(i+960)*.16;const trunk=make(new THREE.CylinderGeometry(r*.62,r,h,7),0x514234);trunk.position.set(x,h/2,z);trunk.rotation.z=(rand(i+970)-.5)*.09;for(let a=0;a<4;a++){const root=make(new THREE.CylinderGeometry(.045,.11,1.05,5),0x49392d);root.position.set(x+Math.cos(a*Math.PI/2)*.38,.22,z+Math.sin(a*Math.PI/2)*.38);root.rotation.z=Math.cos(a*Math.PI/2)*.52;root.rotation.x=Math.sin(a*Math.PI/2)*.52;}for(let tier=0;tier<5;tier++){const rad=(1.75-tier*.22)*(0.85+rand(i*9+tier)*.28),height=1.9+rand(i+tier*17)*.48;const bough=make(new THREE.ConeGeometry(rad,height,7),tier%2?0x31583b:0x294a35);bough.position.set(x,h*.48+tier*.68,z);bough.rotation.y=rand(i+tier)*Math.PI;}for(let leaf=0;leaf<7;leaf++){const cluster=make(new THREE.DodecahedronGeometry(.34+rand(i+leaf*31)*.24,1),0x3c6844);cluster.position.set(x+(rand(i+leaf*41)-.5)*1.8,h*.78+rand(i+leaf*51)*1.65,z+(rand(i+leaf*61)-.5)*1.8);}}
+  // Broader-canopy trees break up the repeated conifer silhouettes.
+  for(let i=0;i<12;i++){const x=-41+rand(i+1900)*82,z=-39+rand(i+2000)*78;if(Math.abs(z+19)<9||(Math.abs(x)<10&&Math.abs(z)<10))continue;const h=5.2+rand(i+2100)*2.4;const trunk=make(new THREE.CylinderGeometry(.2,.34,h*.62,8),0x594332);trunk.position.set(x,h*.31,z);for(let b=0;b<4;b++){const limb=make(new THREE.CylinderGeometry(.07,.13,1.7,6),0x594332);limb.position.set(x+(b%2?1:-1)*.72,h*.59+(b%2)*.35,z+(b<2?.5:-.5));limb.rotation.z=(b%2?-.55:.55);limb.rotation.x=(b<2?.35:-.35);}for(let c=0;c<5;c++){const crown=make(new THREE.IcosahedronGeometry(1.05+rand(i+c*23)*.55,1),c%2?0x365b3b:0x426b43);crown.position.set(x+(rand(i+c*37)-.5)*2.3,h*.72+rand(i+c*47)*1.5,z+(rand(i+c*57)-.5)*2.3);}}
+  for(let i=0;i<8;i++)boxD(7,.12,1.1,0x777568,-36+i*10,.08,8+(i%2)*1.5,.05);
+ } else if(key==='ash'){
+  // Volcanic shelves, fractured pipes and hot warning beacons.
+  for(let i=0;i<9;i++){const x=-40+i*10,z=(i%2?-29:29);const shelf=make(new THREE.CylinderGeometry(3.8,4.8,.65,7),0x302d2b);shelf.position.set(x,.28,z);shelf.rotation.y=i*.3;boxD(5,.35,1.4,0x292c2c,x,.65,z,rand(i+1000));}
+  for(let i=0;i<8;i++){const x=-38+i*10,z=-8+(i%3)*8;const pipe=make(new THREE.CylinderGeometry(.22,.22,7,8),0x292e30,.45,.55);pipe.rotation.z=Math.PI/2;pipe.position.set(x,1.1,z);const glow=make(new THREE.SphereGeometry(.28,8,6),0xff7438,.3,.1);glow.material.emissive.setHex(0x9b2e08);glow.position.set(x,2.4,z);}
+ } else if(key==='frost'){
+  // Layered ice shelves and abandoned arctic research outposts.
+  for(let i=0;i<10;i++){const x=-42+i*9,z=(i%2?-30:31);const ice=make(new THREE.BoxGeometry(7,1,4.5),0x8fc0c8,.32,.22);ice.position.set(x,.35,z);ice.rotation.y=rand(i+1100)*.8;ice.rotation.z=(rand(i+1200)-.5)*.14;}
+  for(let i=0;i<5;i++){const x=-30+i*14,z=(i%2?-10:12);boxD(4,2.8,3.5,0x596d72,x,1.4,z,.2*i);boxD(4.5,.2,3.9,0x263c43,x,2.85,z);const mast=make(new THREE.CylinderGeometry(.08,.12,4,6),0x374c51);mast.position.set(x+1.3,4.8,z);}
+ } else if(key==='foundry'){
+  // Factory blocks, pipe gantries and stacked cargo.
+  for(let i=0;i<6;i++){const x=-37+i*14,z=(i%2?-31:31);boxD(8,5,6,0x3d4b4d,x,2.5,z,.1*i);boxD(8.5,.35,6.5,0x202b2d,x,5.1,z);for(let j=0;j<3;j++)boxD(.35,1.8,.35,0x8a6139,x-2.5+j*2.5,6.1,z-2.2);}
+  for(let i=0;i<10;i++){const x=-40+rand(i+1300)*80,z=-35+rand(i+1400)*70;boxD(2.6,1.5,2.2,i%2?0x596365:0x765b42,x,.75,z,rand(i+1500));}
+  for(let i=0;i<5;i++){const x=-30+i*15;boxD(.35,7,.35,0x293437,x,3.5,-8);boxD(8,.3,.35,0x293437,x+3.8,6.7,-8);}
+ }
+ // Scattered waist-high defensive barriers add tactical cover landmarks.
+ for(let i=0;i<12;i++){const x=-39+rand(i+1600)*78,z=-37+rand(i+1700)*74;if(Math.abs(x)<9&&Math.abs(z)<9)continue;boxD(2.8,.85,.55,key==='frost'?0x718c91:key==='ash'?0x393735:0x4b5854,x,.43,z,rand(i+1800)*Math.PI);}
+ // Build 4.9 visual-detail pass: small authored-looking set dressing across every theater.
+ // Props are kept near map edges and service areas so main movement lanes remain readable.
+ const industrial=['foundry','drydock','passage'].includes(key),cold=key==='frost',wet=key==='archipelago';
+ const steel=industrial?0x354247:cold?0x647a80:0x4b5651,edge=0x202a2c,signal=wet?0x64d6dc:cold?0x9ed9e8:0xe0b56b;
+ for(let i=0;i<14;i++){
+  const x=-43+rand(i+2300)*86,z=-41+rand(i+2400)*82;
+  if((Math.abs(x)<11&&Math.abs(z)<14)||(Math.abs(z+19)<5))continue;
+  const yaw=rand(i+2500)*Math.PI, w=.7+rand(i+2600)*.65;
+  // Reinforced utility crates with corner guards and a readable top panel.
+  const crate=boxD(w,.72,w*.82,steel,x,.38,z,yaw);boxD(w+.12,.1,w*.94,edge,x,.77,z,yaw);
+  for(let side of [-1,1])boxD(.09,.78,.1,signal,x+Math.cos(yaw)*side*w*.43,.4,z+Math.sin(yaw)*side*w*.43,yaw);
+  if(i%3===0){const vent=boxD(.48,.12,.42,edge,x,.86,z,yaw);for(let q=-1;q<=1;q++)boxD(.055,.025,.34,signal,x+Math.cos(yaw)*q*.12,.94,z+Math.sin(yaw)*q*.12,yaw);}
+ }
+ // Utility poles, small work lights and cable runs give the ground a human-built scale.
+ for(let i=0;i<7;i++){
+  const x=-40+i*13.2,z=(i%2?-34:34);
+  const pole=make(new THREE.CylinderGeometry(.075,.12,3.8,7),steel,.68,.45);pole.position.set(x,1.9,z);
+  boxD(1.35,.12,.14,edge,x,3.72,z);
+  const lamp=make(new THREE.SphereGeometry(.16,8,6),signal,.3,.1);lamp.material.emissive.setHex(signal);lamp.material.emissiveIntensity=.65;lamp.position.set(x,3.48,z);
+  const base=boxD(.5,.24,.5,edge,x,.12,z);base.rotation.y=i*.2;
+ }
+ // Low conduits, access hatches and service plates add close-up detail without cluttering the center.
+ for(let i=0;i<9;i++){
+  const x=-38+rand(i+2700)*76,z=(i%2?-27:27)+rand(i+2800)*4;
+  const conduit=make(new THREE.CylinderGeometry(.11,.11,4.5,7),steel,.5,.62);conduit.rotation.z=Math.PI/2;conduit.position.set(x,.22,z);
+  for(let q=-1;q<=1;q++)boxD(.42,.08,.62,edge,x+q*1.35,.1,z,.12);
+  if(i%2===0){const hatch=boxD(1.25,.12,1.05,steel,x,.08,z+2.0,rand(i+2900));boxD(.72,.04,.56,edge,x,.16,z+2.0,rand(i+2900));}
+ }
+ // Distinct vegetation on temperate/coastal maps; no trees on volcanic or orbital theaters.
+ if(key==='archipelago'||key==='basin'||key==='canyon'){
+  const foliage=key==='archipelago'?0x397d52:key==='canyon'?0x536b43:0x426b43;
+  for(let i=0;i<18;i++){
+   const x=-45+rand(i+3100)*90,z=-43+rand(i+3200)*86;
+   if((Math.abs(x)<12&&Math.abs(z)<14)||(Math.abs(z+19)<7))continue;
+   const h=key==='canyon'?3.8+rand(i+3300)*2.2:5.2+rand(i+3300)*2.8;
+   const trunk=make(new THREE.CylinderGeometry(.13,.23,h*.58,7),0x594632);trunk.position.set(x,h*.29,z);
+   if(key==='canyon'){
+    const crown=make(new THREE.SphereGeometry(.95+rand(i+3400)*.6,9,7),foliage);crown.scale.set(1.35,.7,1.05);crown.position.set(x,h*.68,z);
+   }else{
+    for(let b=0;b<3;b++){const crown=make(new THREE.ConeGeometry(.95+rand(i+b*13)*.5,1.8,7),foliage);crown.position.set(x,h*.38+b*.72,z);}
+   }
+  }
+ }
+}
+
+// Build 2.4.3: refined original capital-spacecraft design with modestly enlarged proportions,
+// rounded forward cap, black/cyan-green finish, deployment bays and preserved six-engine cluster.
+function makeCarrier(){
+ // MacAllan-class spacecraft redesign: no ocean-carrier flight deck, runway,
+ // exposed bridge island, or ship-like sponsons. The silhouette is built as a
+ // layered armored capital ship with an integrated command spine and recessed bays.
+ const g=new THREE.Group();
+ const hullMat=mat(0x171e20,.58,.68),upperMat=mat(0x354246,.55,.62),edgeMat=mat(0x090f12,.72,.5),panelMat=mat(0x263638,.52,.68),bayMat=mat(0x050d10,.9,.38),warm=mat(0x397d78,.48,.55),glowMat=new THREE.MeshStandardMaterial({color:0x42e0c7,emissive:0x087e70,emissiveIntensity:1.45,metalness:.5,roughness:.22});
+ // Deep, angular primary hull. The forward prow is narrow; the aft shoulders widen
+ // into the engine block. Cross-sections are deliberately faceted, not deck-like.
+ const stations=[
+  [-17,.45,.45,1.35],[-15,.95,.42,2.0],[-12,1.8,.38,2.65],[-8,2.8,.35,3.15],[-3,3.65,.32,3.45],[3,4.05,.35,3.55],[8,4.15,.42,3.5],[11.5,3.85,.5,3.25],[14,3.25,.62,2.9],[16,2.25,.72,2.5],[17,.8,.8,2.05]
+ ];
+ const ring=[];
+ for(const [z,w,bottom,top] of stations){
+  const mid=bottom+(top-bottom)*.46;
+  ring.push([[-w*.62,bottom,z],[w*.62,bottom,z],[w,mid,z],[w*.88,top-.24,z],[w*.58,top,z],[-w*.58,top,z],[-w*.88,top-.24,z],[-w,mid,z]]);
+ }
+ const verts=[],idx=[];for(const r of ring)for(const v of r)verts.push(...v);
+ for(let i=0;i<ring.length-1;i++)for(let j=0;j<8;j++){const a=i*8+j,b=i*8+(j+1)%8,c=(i+1)*8+(j+1)%8,d=(i+1)*8+j;idx.push(a,b,d,b,c,d)}
+ const hullGeo=new THREE.BufferGeometry();hullGeo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));hullGeo.setIndex(idx);hullGeo.computeVertexNormals();const hull=new THREE.Mesh(hullGeo,hullMat);hull.material.side=THREE.DoubleSide;hull.castShadow=true;hull.receiveShadow=true;g.add(hull);
+ // Softly rounded forward cap: a subtle circular nose rather than a sharp point.
+ const nose=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),hullMat);nose.scale.set(1.22,.82,1.12);nose.position.set(0,.82,-16.55);nose.castShadow=true;nose.receiveShadow=true;g.add(nose);
+ const noseBand=box(g,1.82,.16,.42,upperMat,0,1.15,-15.95);noseBand.rotation.x=-.12;
+ // Raised dorsal armored spine: a long stepped spacecraft superstructure, not a
+ // conventional carrier island. Its tapered front merges into the prow.
+ const spineStations=[[-13,.45,2.15,2.75],[-10,1.05,2.05,3.45],[-6,1.65,2.0,4.05],[0,1.9,2.0,4.25],[6,1.85,2.05,4.1],[10,1.5,2.15,3.75],[13,.85,2.2,3.35]];
+ function makeLongitudinalShell(data,material){
+  const vs=[],ids=[];for(const [z,w,base,top] of data){vs.push(-w,base,z,w,base,z,w*.82,top,z,-w*.82,top,z)}
+  for(let i=0;i<data.length-1;i++){const a=i*4;ids.push(a,a+1,a+4,a+1,a+5,a+4,a+1,a+2,a+5,a+2,a+6,a+5,a+2,a+3,a+6,a+3,a+7,a+6,a+3,a,a+7,a,a+4,a+7)}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(vs,3));geo.setIndex(ids);geo.computeVertexNormals();const mesh=new THREE.Mesh(geo,material);mesh.material.side=THREE.DoubleSide;mesh.castShadow=true;mesh.receiveShadow=true;g.add(mesh);
+ }
+
+ makeLongitudinalShell(spineStations,upperMat);
+ // Additional layered service plates, recessed seams and access hatches along the dorsal spine.
+ for(let i=0;i<8;i++){const z=-10+i*3.05,w=1.25+(i>1&&i<6?.45:0);const plate=box(g,w*2,.075,1.72,panelMat,0,4.29,z);plate.rotation.x=(i%2?.018:-.018);for(const side of [-1,1]){const seam=box(g,.055,.045,1.52,edgeMat,side*w*.72,4.34,z);const bolt= new THREE.Mesh(new THREE.SphereGeometry(.055,6,5),warm);bolt.position.set(side*w*.8,4.36,z-0.62);g.add(bolt);}}
+ // Small dorsal sensor masts and paired recessed maintenance lights add scale cues.
+ for(const side of [-1,1]){const mast=box(g,.11,.68,.11,edgeMat,side*1.2,4.75,8.4);const sensor=new THREE.Mesh(new THREE.SphereGeometry(.13,8,6),glowMat);sensor.position.set(side*1.2,5.12,8.4);g.add(sensor);for(let i=0;i<5;i++){const light=box(g,.16,.045,.42,glowMat,side*2.15,3.58,-7+i*2.4);light.material=glowMat;}}
+
+ // Layered angular armor shoulders along both flanks. Each segment is separated
+ // by dark seams so the hull reads as assembled spacecraft armor.
+ for(const side of [-1,1]){
+  for(let i=0;i<5;i++){
+   const z=-8+i*4.1,w=3.15+(i>1?.35:0)-(i===4?.55:0);
+   const plate=box(g,1.15,.48,3.55,upperMat,side*w,2.62,z);plate.rotation.z=side*-.12;
+   const seam=box(g,.12,.18,2.9,edgeMat,side*(w+.55),2.57,z);
+   const lower=box(g,.72,.62,3.3,hullMat,side*(w+.22),1.45,z+.15);lower.rotation.z=side*.16;
+  }
+  // Recessed flight/service bays are openings cut visually into the hull sides,
+  // with deep shadow, internal ribs and armored sliding shutters above/below.
+  for(let bay=0;bay<2;bay++){
+   const z=-2.6+bay*5.6;
+   box(g,.16,1.05,3.65,bayMat,side*3.78,2.25,z);
+   box(g,.22,.16,3.95,upperMat,side*3.78,2.86,z);
+   box(g,.22,.16,3.95,edgeMat,side*3.78,1.64,z);
+   for(let k=0;k<4;k++)box(g,.12,.88,.13,panelMat,side*3.9,2.24,z-1.25+k*.83);
+   box(g,.18,.12,2.9,glowMat,side*3.92,2.42,z);
+  }
+  // Outboard armor fins and small running lights.
+  const fin=box(g,.72,.34,5.2,edgeMat,side*3.95,1.12,8.2);fin.rotation.z=side*.22;
+  for(let z=-10;z<=11;z+=3.5){const lamp=new THREE.Mesh(new THREE.SphereGeometry(.09,8,8),glowMat);lamp.position.set(side*3.75,2.18,z);g.add(lamp)}
+ }
+ // Integrated command blister: low, armored and embedded into the dorsal spine;
+ // no tall aircraft-carrier-style island or mast.
+ box(g,2.65,.82,3.75,edgeMat,0,4.25,-5.9);
+ box(g,2.25,.58,2.75,panelMat,0,4.86,-6.05);
+ box(g,1.82,.24,1.85,glowMat,0,5.12,-6.18);
+ for(const side of [-1,1]){
+  const viewport=box(g,.12,.36,2.1,glowMat,side*1.16,4.82,-6.1);viewport.rotation.z=side*.08;
+  box(g,.42,.28,2.6,upperMat,side*1.45,4.35,-6.0);
+ }
+ // Sensor ridges and armored dorsal modules, kept low against the ship profile.
+ for(let z=-1;z<=9;z+=2.5){
+  box(g,1.15,.42,1.25,panelMat,0,4.25,z);
+  box(g,.55,.18,.5,edgeMat,0,4.55,z);
+ }
+ for(const side of [-1,1])for(let z=-10;z<=11;z+=2.8){
+  const plate=box(g,.42,.22,1.85,upperMat,side*2.45,3.48,z);plate.rotation.z=side*.12;
+ }
+ // Aft armored reactor housing. Six propulsion units are arranged as two
+ // vertically stacked rows of three, with clear spacing between each nozzle.
+ box(g,6.25,2.65,3.15,edgeMat,0,2.05,13.8);
+ box(g,5.55,.58,2.35,hullMat,0,3.62,13.05);
+ // MacAllan-inspired propulsion layout: two vertical stacks of three engines.
+ // Each nozzle has a layered armored collar, recessed throat and luminous core.
+ const engineXs=[-1.48,1.48],engineYs=[1.12,2.18,3.24];
+ for(const x of engineXs)for(const y of engineYs){
+  box(g,1.48,1.12,1.62,edgeMat,x,y,15.12);
+  box(g,1.30,.96,.34,panelMat,x,y,15.88);
+  box(g,1.08,.78,.22,upperMat,x,y,16.08);
+  const outer=new THREE.Mesh(new THREE.CylinderGeometry(.57,.66,.88,12),edgeMat);outer.rotation.x=Math.PI/2;outer.position.set(x,y,16.28);outer.castShadow=true;g.add(outer);
+  const collar=new THREE.Mesh(new THREE.CylinderGeometry(.47,.54,.20,12),panelMat);collar.rotation.x=Math.PI/2;collar.position.set(x,y,16.76);g.add(collar);
+  const nozzle=new THREE.Mesh(new THREE.CylinderGeometry(.38,.45,.34,12),glowMat);nozzle.rotation.x=Math.PI/2;nozzle.position.set(x,y,16.99);g.add(nozzle);
+  const inner=new THREE.Mesh(new THREE.CircleGeometry(.29,12),new THREE.MeshBasicMaterial({color:0x73dff0}));inner.position.set(x,y,17.18);g.add(inner);
+ }
+ // Rear defensive armor: two outboard armored cheeks and upper/lower guard rails
+ // shield the propulsion cluster from a direct aft approach while leaving all six
+ // engine mouths open for visible exhaust and gameplay effects.
+ for(const side of [-1,1]){
+  const aftCheek=box(g,.62,2.85,2.15,edgeMat,side*2.72,2.18,14.85);aftCheek.rotation.z=side*.12;
+  const cheekFace=box(g,.18,2.25,.42,upperMat,side*2.72,2.18,16.02);cheekFace.rotation.z=side*.12;
+  const guardLamp=box(g,.12,.12,1.35,glowMat,side*2.95,2.18,15.25);
+  const aftFin=box(g,.72,2.15,1.35,upperMat,side*3.12,2.22,13.75);aftFin.rotation.z=side*.18;
+ }
+ const upperRearGuard=box(g,5.55,.42,1.25,edgeMat,0,4.22,14.62);
+ const lowerRearGuard=box(g,5.55,.38,1.25,edgeMat,0,.22,14.62);
+ for(const side of [-1,1]){
+  const upperCorner=box(g,.62,.62,1.8,upperMat,side*2.72,3.78,14.25);upperCorner.rotation.z=side*.2;
+  const lowerCorner=box(g,.62,.58,1.8,upperMat,side*2.72,.62,14.25);lowerCorner.rotation.z=-side*.2;
+ }
+ // Engine-side heat shielding, dorsal radiator slots and belly keel.
+ for(const side of [-1,1]){
+  const shoulder=box(g,1.0,.72,4.8,upperMat,side*3.0,2.55,10.7);shoulder.rotation.z=side*.12;
+  for(let i=0;i<5;i++)box(g,.16,.09,.72,edgeMat,side*(2.3+i*.18),3.5,8.9+i*.85);
+ }
+ // Ventral armor: a raised central keel, segmented belly plates and recessed
+ // service channels create a substantial underside rather than a flat slab.
+ box(g,2.9,.72,24.0,dark,0,.48,0);
+ box(g,1.65,.48,20.4,hullMat,0,.16,.2);
+ box(g,1.05,.34,16.2,edgeMat,0,-.015,1.1);
+ for(const side of [-1,1]){
+  for(let z=-10.5;z<=10.5;z+=3.5){
+   const plate=box(g,1.28,.34,3.0,upperMat,side*1.85,.29,z);plate.rotation.z=side*.1;
+   box(g,.18,.22,2.65,edgeMat,side*2.55,.25,z);
+  }
+  const channel=box(g,.42,.24,16.8,bayMat,side*.82,.08,1.0);
+  for(let z=-5.5;z<=7.5;z+=3.25){
+   box(g,.58,.22,1.55,panelMat,side*2.8,.17,z);
+   box(g,.14,.18,.95,glowMat,side*2.8,.08,z);
+  }
+ }
+ // Two recessed ventral deployment wells for game cargo: one heavy-vehicle bay
+ // and one Titan-capable bay. These are visual bay structures, not real-world mechanisms.
+ const deployBay=(z,len)=>{
+  box(g,2.65,.20,len,bayMat,0,-.18,z);
+  box(g,2.30,.12,len-.42,edgeMat,0,-.30,z);
+  for(const side of [-1,1]){
+   const door=box(g,.72,.22,len+.25,upperMat,side*1.72,-.22,z);
+   door.rotation.z=side*.035;
+   box(g,.10,.10,len-.35,glowMat,side*1.72,-.36,z);
+   for(let k=0;k<3;k++)box(g,.12,.16,.42,panelMat,side*2.16,-.17,z-len*.28+k*len*.28);
+  }
+  for(let k=0;k<4;k++)box(g,2.18,.08,.12,panelMat,0,-.39,z-len*.34+k*len*.22);
+ };
+ deployBay(-3.6,4.8); deployBay(4.2,5.2);
+ // A smaller sealed payload compartment adds a distinct ventral service section.
+ box(g,1.75,.16,2.35,bayMat,0,-.22,9.0);
+ for(const side of [-1,1])box(g,.32,.18,2.55,upperMat,side*1.08,-.20,9.0);
+ for(let k=0;k<3;k++)box(g,.12,.12,.36,glowMat,0,-.33,8.25+k*.72);
+ // Reinforced transverse ribs and a stepped aft ventral machinery fairing.
+ for(let z=-7;z<=8;z+=5){box(g,5.1,.24,.42,edgeMat,0,.08,z)}
+ // Extra belly architecture: stepped keel armor, recessed maintenance panels,
+ // paired structural ribs and small cyan service lights. Hull silhouette unchanged.
+ for(const side of [-1,1]){
+  for(let z=-9;z<=9;z+=2.25){
+   const rib=box(g,.24,.38,1.72,edgeMat,side*1.42,-.18,z);rib.rotation.z=side*.08;
+  }
+  box(g,.62,.28,13.2,panelMat,side*2.18,-.12,.15);
+  for(let z=-6;z<=7;z+=3.25){
+   box(g,.38,.12,1.28,edgeMat,side*2.18,-.31,z);
+   box(g,.10,.08,.62,glowMat,side*2.18,-.40,z);
+  }
+ }
+ box(g,3.25,.48,21.2,edgeMat,0,-.38,.2);
+ box(g,2.55,.28,18.2,panelMat,0,-.62,.35);
+ for(let z=-6.5;z<=7;z+=3.4){
+  box(g,2.15,.12,.26,upperMat,0,-.79,z);
+  for(const side of [-1,1])box(g,.42,.16,.9,glowMat,side*1.22,-.76,z);
+ }
+ box(g,4.4,.72,3.8,dark,0,.15,11.4);
+ box(g,3.2,.36,2.2,hullMat,0,-.24,11.8);
+ // Small aft identification lights; no runway or landing-strip markings.
+ for(const side of [-1,1])for(let z=12;z<=15;z+=1.2){const lamp=new THREE.Mesh(new THREE.SphereGeometry(.12,8,8),glowMat);lamp.position.set(side*2.85,2.2,z);g.add(lamp)}
+ // Build 3.8 visual pass: additional armor segmentation, heat vents, service markings,
+ // and small navigation beacons make the capital ship read at a larger scale.
+ for(const side of [-1,1]){
+  for(let z=-11;z<=10;z+=2.2){
+   const vent=box(g,.58,.10,.82,edgeMat,side*3.05,3.12,z);vent.rotation.z=side*.08;
+   for(let k=0;k<3;k++)box(g,.07,.035,.58,warm,side*3.05+(k-1)*.14,3.19,z);
+  }
+  for(let z=-8;z<=9;z+=4.25){
+   const armorTile=box(g,.82,.16,2.45,panelMat,side*3.28,2.96,z);armorTile.rotation.z=side*.12;
+   box(g,.09,.08,2.1,edgeMat,side*3.72,2.91,z);
+  }
+  for(let z=-13;z<=12;z+=5){
+   const nav=new THREE.Mesh(new THREE.SphereGeometry(.105,8,6),glowMat);nav.position.set(side*3.52,2.55,z);g.add(nav);
+  }
+ }
+ // Dorsal sensor arrays and armored antenna bases.
+ for(const side of [-1,1]){
+  const base=box(g,.52,.22,.62,edgeMat,side*.92,5.02,9.1);
+  const mast=box(g,.075,.9,.075,upperMat,side*.92,5.55,9.1);
+  const beacon=new THREE.Mesh(new THREE.SphereGeometry(.14,8,6),glowMat);beacon.position.set(side*.92,6.03,9.1);g.add(beacon);
+ }
+ // Extra recessed belly service panels remain visible from the angled tactical camera.
+ for(const side of [-1,1])for(let z=-8;z<=8;z+=4){
+  box(g,.72,.10,1.9,panelMat,side*1.15,-.92,z);
+  box(g,.12,.08,1.55,warm,side*1.15,-.99,z);
+ }
+ g.scale.set(1.035,1.19,1.06);g.position.set(-14,0,5);g.rotation.y=0;g.userData={kind:'MacAllan-Class Carrier',unitClass:'capitalShip',speed:.045,team:'blue',health:1500,maxHealth:1500,damage:34,range:24,fireRate:1.8,cooldown:0};return g;
+}
+function makeTitan(){
+ const g=new THREE.Group();
+ const walkParts={legs:[],arms:[],feet:[]};
+ // Central armored torso and cockpit.
+ box(g,2.15,1.95,1.25,armor,0,3.05,0);box(g,1.72,.48,1.12,metal,0,2.05,0);
+ box(g,1.15,.82,1.0,dark,0,4.25,-.02);box(g,1.02,.22,.12,glass,0,4.34,-.56);
+ box(g,.72,.2,.16,gold,0,3.82,-.66);box(g,.38,.42,.16,glass,0,3.45,-.67);
+ for(const side of [-1,1]){const plate=box(g,.78,.88,.22,metal,side*.57,3.18,-.67);plate.rotation.z=side*.12;box(g,.16,.54,.12,gold,side*.57,3.18,-.81)}
+ const core=new THREE.Mesh(new THREE.CylinderGeometry(.25,.3,.16,12),glass);core.rotation.x=Math.PI/2;core.position.set(0,3.05,-.84);g.add(core);
+ // Independent shoulder and leg pivots: the whole Titan now has a real walk cycle.
+ for(const side of [-1,1]){
+  const arm=new THREE.Group();arm.position.set(side*1.58,3.68,0);g.add(arm);walkParts.arms.push(arm);
+  box(arm,1.02,1.0,1.0,armor,0,0,0);box(arm,.72,.92,.78,metal,side*.05,-.86,-.03);box(arm,.78,.62,.82,dark,side*.05,-1.5,-.05);box(arm,.88,.35,.94,armor,side*.05,-1.76,-.08);box(arm,.72,.12,.08,gold,0,.4,-.52);
+  const leg=new THREE.Group();leg.position.set(side*.62,1.55,.02);g.add(leg);walkParts.legs.push(leg);
+  box(leg,.78,.82,.9,metal,0,0,0);box(leg,.84,.48,.98,armor,0,-.43,-.03);box(leg,.72,.92,.82,metal,0,-.98,.02);const foot=box(leg,1.0,.34,1.25,dark,0,-1.39,-.18);walkParts.feet.push(foot);box(leg,.82,.34,.18,gold,0,-.39,-.55);
+  box(g,.42,1.18,.62,dark,side*.63,3.7,.82);box(g,.32,.72,.16,glass,side*.63,3.78,1.15);
+ }
+ // Weapon hardpoints remain attached to the torso so they aim consistently.
+ box(g,.72,.48,1.0,dark,1.68,2.22,-.56);box(g,.36,.32,1.28,metal,1.68,2.2,-1.55);
+ box(g,.46,.42,.72,metal,-1.65,2.28,-.42);box(g,.2,.18,.88,gold,-1.65,2.28,-1.12);
+ g.position.set(2,0,3);g.userData={kind:'Atlas Vanguard Titan',speed:.095,team:'blue',health:300,maxHealth:300,damage:30,range:13,fireRate:.95,cooldown:0,unitClass:'titan',walkParts,walkPhase:Math.random()*Math.PI*2};return g;
+}
+function makeTitanVariant(kind,x,z,style){
+ const g=makeTitan();g.userData.kind=kind;g.position.set(x,0,z);
+ if(style==='scout'){
+  g.scale.set(.78,.9,.82);g.userData.speed=.17;g.userData.health=190;g.userData.maxHealth=190;g.userData.damage=18;g.userData.range=12;g.userData.fireRate=.58;
+  // Recon sensor mast and paired shoulder scanners.
+  box(g,.22,.8,.22,gold,0,4.95,.12);box(g,.7,.18,.25,glass,0,5.28,.1);
+  for(const side of [-1,1])box(g,.22,.38,.34,glass,side*1.18,4.0,-.12);
+ }else if(style==='heavy'){
+  g.scale.set(1.2,1.12,1.15);g.userData.speed=.065;g.userData.health=520;g.userData.maxHealth=520;g.userData.damage=42;g.userData.range=15;g.userData.fireRate=1.35;
+  for(const side of [-1,1]){box(g,1.25,1.25,1.15,armor,side*1.8,3.7,.05);box(g,.9,.65,1.45,dark,side*1.72,2.2,-.8);box(g,.5,.5,1.7,metal,side*1.72,2.2,-1.85)}
+  box(g,1.5,.75,1.0,dark,0,4.75,.45);box(g,.55,.45,.35,gold,0,4.9,-.08);
+ }else if(style==='artillery'){
+  g.userData.speed=.075;g.userData.health=260;g.userData.maxHealth=260;g.userData.damage=58;g.userData.range=24;g.userData.fireRate=2.0;
+  box(g,.58,.62,2.9,dark,1.55,2.65,-1.65);box(g,.42,.42,3.6,metal,1.55,2.65,-3.55);
+  box(g,.55,.55,2.5,dark,-1.45,2.65,-1.5);box(g,.38,.38,3.1,metal,-1.45,2.65,-3.35);
+  box(g,1.45,.72,1.25,armor,0,4.75,.1);
+ }else if(style==='support'){
+  g.userData.speed=.085;g.userData.health=360;g.userData.maxHealth=360;g.userData.damage=20;g.userData.range=12;g.userData.fireRate=.85;
+  for(const side of [-1,1]){box(g,.42,1.25,.5,glass,side*1.45,3.85,.3);box(g,.78,.24,1.0,gold,side*1.55,4.35,.2)}
+  box(g,1.7,.55,.55,glass,0,4.85,.15);box(g,1.35,.32,.25,gold,0,4.52,-.65);
+ }
+ return g;
+}
+function makeTank(){const g=new THREE.Group(),wheels=[];box(g,2.5,.75,3.8,dark,0,.65,0);for(const s of [-1,1]){const tread=box(g,.45,.72,3.65,metal,s*1.42,.55,0);tread.rotation.z=.02;for(let k=-1;k<=1;k++){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.16,12),dark);wheel.rotation.z=Math.PI/2;wheel.position.set(s*1.68,.48,k*1.12);g.add(wheel);wheels.push(wheel)}}box(g,1.8,.65,2.1,armor,0,1.25,-.1);for(const s of [-1,1]){box(g,.72,.12,1.25,metal,s*.56,1.6,-.12);for(let k=0;k<3;k++){const bolt=new THREE.Mesh(new THREE.SphereGeometry(.055,6,5),gold);bolt.position.set(s*.82,1.59,-.52+k*.42);g.add(bolt)}}box(g,.45,.45,2.5,metal,0,1.65,-1.45);const barrel=box(g,.22,.22,2.5,dark,0,1.68,-3.0);g.position.set(9,0,9);g.userData={kind:'Frontier Tank',speed:.13,team:'blue',health:190,maxHealth:190,damage:20,range:13,fireRate:.8,cooldown:0,unitClass:'vehicle',wheels};return g}
+function makeInfantry(kind){
+ const g=new THREE.Group(),suit=mat(0x53635b,.72,.32),darkSuit=mat(0x202b2b,.82,.22),visor=mat(0x6ec6c3,.3,.65),accent=mat(0xc3a66b,.55,.48);
+ // Compact armored human-scale silhouette; all weapons point along local -Z.
+ box(g,.66,.78,.38,suit,0,1.28,0);box(g,.78,.2,.46,darkSuit,0,1.68,.02);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.24,12,10),darkSuit);head.position.set(0,1.93,-.015);g.add(head);box(g,.34,.12,.08,visor,0,1.95,-.205);
+ const walkParts={arms:[],legs:[]};
+ for(const side of [-1,1]){const arm=box(g,.24,.66,.27,suit,side*.47,1.29,0);const leg=box(g,.24,.72,.28,darkSuit,side*.19,.48,0);box(g,.36,.18,.55,darkSuit,side*.19,.12,-.08);walkParts.arms.push(arm);walkParts.legs.push(leg);}
+ box(g,.18,.42,.2,accent,-.39,1.42,-.02);
+ // Extra layered chest plates, shoulder guards and compact equipment details.
+ for(const side of [-1,1]){const shoulder=box(g,.34,.25,.34,accent,side*.49,1.62,-.015);shoulder.rotation.z=side*.12;box(g,.09,.38,.08,darkSuit,side*.28,1.28,-.22)}
+ box(g,.42,.32,.12,darkSuit,0,1.29,-.235);box(g,.12,.16,.08,visor,0,1.3,-.31);
+ let speed=.105,hp=95,damage=13,range=10,rate=.78,cost=85;
+ if(kind==='Heavy Gunner'){speed=.075;hp=155;damage=24;range=12;rate=1.15;cost=145;box(g,.88,.72,.58,suit,0,1.45,.28);box(g,.28,.34,1.45,darkSuit,.36,1.38,-.72);box(g,.2,.2,.8,accent,.36,1.38,-1.82)}
+ else if(kind==='Rocket Specialist'){speed=.085;hp=110;damage=42;range=19;rate=2.0;cost=165;box(g,.42,.4,1.75,darkSuit,0,1.72,.32);box(g,.24,.24,2.4,accent,0,1.72,-.88)}
+ else if(kind==='Combat Medic'){speed=.11;hp=115;damage=8;range=8;rate=1.0;cost=125;box(g,.28,.32,.08,visor,0,1.32,-.25);box(g,.12,.48,.08,accent,.48,1.35,-.02);box(g,.48,.12,.08,accent,.48,1.35,-.02)}
+ else if(kind==='Recon Scout'){speed=.16;hp=78;damage=11;range=13;rate=.62;cost=115;box(g,.5,.16,.55,darkSuit,0,1.78,.02);box(g,.18,.7,.18,accent,0,2.15,.08);box(g,.42,.1,.12,visor,0,2.48,.08)}
+ else {box(g,.2,.18,1.25,darkSuit,.38,1.35,-.62);box(g,.12,.12,.32,accent,.38,1.35,-1.36)}
+ g.userData={kind,team:'blue',speed,health:hp,maxHealth:hp,damage,range,fireRate:rate,cooldown:0,unitClass:'infantry',cost,walkParts,walkPhase:Math.random()*Math.PI*2};return g;
+}
+const carrier=makeCarrier(),titan=makeTitan(),tank=makeTank();
+// Additional playable Titan classes with distinct silhouettes, roles and stats.
+const scoutTitan=makeTitanVariant('Strider Recon Titan',-8,7,'scout');
+const heavyTitan=makeTitanVariant('Ogre Siege Titan',-2,13,'heavy');
+const artilleryTitan=makeTitanVariant('Longbow Artillery Titan',7,15,'artillery');
+const supportTitan=makeTitanVariant('Aegis Support Titan',13,4,'support');
+const rifleSquad=makeInfantry('Frontier Rifleman'),heavyGunner=makeInfantry('Heavy Gunner'),rocketSpecialist=makeInfantry('Rocket Specialist'),combatMedic=makeInfantry('Combat Medic'),reconScout=makeInfantry('Recon Scout');
+for(const [u,x,z] of [[rifleSquad,-7,9],[heavyGunner,-3.5,11],[rocketSpecialist,0,9],[combatMedic,3.5,11],[reconScout,7,9]]){u.position.set(x,0,z);u.scale.setScalar(1.55);u.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}})}
+// Galactic Passageway: three full-width fortress barriers with one aligned central gate.
+const passageGroup=new THREE.Group();passageGroup.scale.setScalar(MAP_SCALE);scene.add(passageGroup);let passageWallZ=[-10,0,10];let passageActive=false;
+function buildGalacticPassageway(){passageActive=true;while(passageGroup.children.length){const o=passageGroup.children[0];passageGroup.remove(o);if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()}
+ const wallMat=mat(0x414c50,.72,.55),edgeMat=mat(0x8a9996,.55,.6),glowMat=new THREE.MeshStandardMaterial({color:0x58dce2,emissive:0x176d78,emissiveIntensity:1.25});
+ for(let w=0;w<3;w++){const z=passageWallZ[w];for(const side of [-1,1]){const seg=new THREE.Mesh(new THREE.BoxGeometry(39.5,8,2.2),wallMat);seg.position.set(side*25.25,4,z);seg.castShadow=true;seg.receiveShadow=true;passageGroup.add(seg);const cap=new THREE.Mesh(new THREE.BoxGeometry(39.5,.45,2.5),edgeMat);cap.position.set(side*25.25,8.1,z);cap.castShadow=true;passageGroup.add(cap);
+ // Recessed armor bays, vertical structural ribs and maintenance lights break up the long flat wall faces.
+ for(let panel=0;panel<5;panel++){const px=side*(10.2+panel*7.35);const plate=new THREE.Mesh(new THREE.BoxGeometry(6.2,5.35,.16),mat(0x536166,.82,.58));plate.position.set(px,4,z+1.18);plate.castShadow=true;passageGroup.add(plate);const seam=new THREE.Mesh(new THREE.BoxGeometry(.09,5.15,.12),edgeMat);seam.position.set(px+side*2.85,4,z+1.3);passageGroup.add(seam);const vent=new THREE.Mesh(new THREE.BoxGeometry(2.2,.18,.12),mat(0x202c30,.88,.35));vent.position.set(px,2.25,z+1.32);passageGroup.add(vent)}
+ for(let rib=0;rib<4;rib++){const brace=new THREE.Mesh(new THREE.BoxGeometry(.72,8.7,2.85),edgeMat);brace.position.set(side*(7.5+rib*9.3),4.1,z);brace.castShadow=true;passageGroup.add(brace)} }
+ const gate=new THREE.Mesh(new THREE.BoxGeometry(7.5,7.4,2.5),edgeMat);gate.position.set(0,3.7,z);passageGroup.add(gate);gate.visible=false;
+ for(let side of [-1,1]){const tower=new THREE.Mesh(new THREE.BoxGeometry(3.8,11,4),wallMat);tower.position.set(side*7.4,5.5,z);tower.castShadow=true;passageGroup.add(tower);const light=new THREE.Mesh(new THREE.BoxGeometry(.22,4,.24),glowMat);light.position.set(side*7.4,5.4,z+2.1);passageGroup.add(light);const towerCap=new THREE.Mesh(new THREE.BoxGeometry(4.2,.35,4.4),edgeMat);towerCap.position.set(side*7.4,11.05,z);passageGroup.add(towerCap)}
+ const road=new THREE.Mesh(new THREE.BoxGeometry(7.8,.12,13),mat(0x252e31,.95,.2));road.position.set(0,.06,z);passageGroup.add(road);const stripeMat=new THREE.MeshBasicMaterial({color:0xc1a46d});for(let mark=-4;mark<=4;mark+=2){const stripe=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,.85),stripeMat);stripe.position.set(0,.14,z+mark);passageGroup.add(stripe)}}
+ // A visible military road connects the three gates.
+ const road=new THREE.Mesh(new THREE.BoxGeometry(10.5,.08,42),mat(0x333b3b,.98,.05));road.position.set(0,.08,0);passageGroup.add(road);
+}
+function passageWaypoint(pos,dest){if(!passageActive)return dest;const dz=dest.z-pos.z;if(Math.abs(dz)<.1)return dest;const walls=passageWallZ.map(z=>z*MAP_SCALE);const candidates=walls.filter(z=>dz<0?(z<pos.z&&z>dest.z):(z>pos.z&&z<dest.z));if(!candidates.length)return dest;candidates.sort((a,b)=>Math.abs(a-pos.z)-Math.abs(b-pos.z));if(Math.abs(pos.x)>8.5)return new THREE.Vector3(0,0,pos.z);return dest;}
+function moveToward(u,dest,step){const waypoint=passageWaypoint(u.position,dest);const dx=waypoint.x-u.position.x,dz=waypoint.z-u.position.z,dist=Math.hypot(dx,dz);if(dist>.02){u.position.x+=dx/dist*Math.min(step,dist);u.position.z+=dz/dist*Math.min(step,dist);/* Models are built facing local -Z; rotate their nose into the travel vector. */u.rotation.y=Math.atan2(-dx,-dz)}}
+// Art-of-War-style base system: commandable structures, resource costs, and an autonomous hostile construction queue.
+let playerSupplies=1200,enemySupplies=1200,playerBuildCount=0,enemyBuildCount=0;const playerBase=new THREE.Group(),enemyBase=new THREE.Group();playerBase.scale.setScalar(MAP_SCALE);enemyBase.scale.setScalar(MAP_SCALE);scene.add(playerBase,enemyBase);let enemyBuildClock=0,enemyWaveClock=0;
+function makeBaseStructure(team,type,x,z,parent){
+ const friendly=team==='blue',c=friendly?0x657d7a:0x8c403b,accent=friendly?0x55d5dc:0xff6655;
+ const body=mat(c,.58,.48),trim=mat(0x263438,.68,.45),darkMetal=mat(0x172326,.48,.72),edgeMat=mat(0x090f12,.72,.5),glow=new THREE.MeshStandardMaterial({color:accent,emissive:accent,emissiveIntensity:.75});
+ const g=new THREE.Group();const add=(w,h,d,m,px,py,pz)=>box(g,w,h,d,m,px,py,pz);const cyl=(rt,rb,h,m,px,py,pz,seg=12)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);o.position.set(px,py,pz);o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
+ const specs={'HQ':[7,3.8,7],'Power':[4.5,3.2,4.5],'Barracks':[5.8,3.1,5],'Turret':[3.8,3.4,3.8],'Vehicle Factory':[7.5,4.5,7],'Aircraft Hangar':[8,4.4,10],'Titan Foundry':[9,6.5,8],'Shipyard':[10,5,8],'Armory':[5.2,3.4,5.2],'Radar':[4.5,3.8,4.5],'Shield Generator':[5.2,4.5,5.2],'Repair Bay':[7,4,7],'Refinery':[6,4.2,6],'Artillery':[5.5,4.2,6]};
+ const [w,h,d]=specs[type]||[4.5,3,4.5];
+ // Foundation, armored walls, corner buttresses, roof plating and visible service access.
+ add(w+.65,.35,d+.65,darkMetal,0,.18,0);add(w,.42,d,trim,0,.48,0);add(w,h*.62,d*.82,body,0,.55+h*.31,0);
+ for(const sx of [-1,1])for(const sz of [-1,1])add(.38,h*.72,.38,trim,sx*(w/2-.35),.55+h*.36,sz*(d/2-.35));
+ add(w+.22,.22,d+.22,trim,0,.62+h*.62,0);add(w*.72,.18,d*.68,darkMetal,0,.78+h*.62,0);
+ // Recessed doors, segmented armor panels, vents, windows, access lights and rooftop equipment.
+ add(w*.34,h*.43,.12,darkMetal,0,.55+h*.22,d/2+.07);add(w*.27,.1,.08,glow,0,.85+h*.22,d/2+.15);
+ for(let side of [-1,1]){add(.12,h*.45,.65,trim,side*(w/2+.04),.6+h*.25,0);for(let k=0;k<3;k++)add(.08,.18,.28,glow,side*(w/2+.11),.8+k*.32,-d*.25);}
+ for(let k=0;k<4;k++)add(w*.14,.055,.1,darkMetal,-w*.27+k*w*.18,.7+h*.62,-d*.24);
+ if(type==='HQ'){add(2.3,.75,2.3,trim,0,h+1.15,0);add(1.5,.16,1.5,glow,0,h+1.62,0);for(let q=-1;q<=1;q++)add(.18,1.8,.18,darkMetal,q*2.5,h+.85,-2.2);}
+ if(type==='Power'||type==='Refinery'){for(let side of [-1,1]){const coil=cyl(.55,.68,1.25,darkMetal,side*w*.32,h*.8,0);coil.rotation.z=Math.PI/2;for(let a=0;a<5;a++){const ring=cyl(.7,.7,.09,glow,side*w*.32,h*.8-.55+a*.27,0);ring.rotation.z=Math.PI/2;}}for(let q=-1;q<=1;q++)add(.18,1.5,.18,glow,q*1.4,h+.75,0);}
+ if(type==='Barracks'||type==='Armory'){for(let q=-1;q<=1;q++)add(.65,.8,.12,glow,q*1.15,1.35,d/2+.1);}
+ if(type==='Turret'||type==='Artillery'){cyl(.95,1.15,.55,darkMetal,0,2.0,0);const pivot=new THREE.Group();pivot.position.set(0,2.3,0);g.add(pivot);const barrel=box(pivot, .42,.42,type==='Artillery'?4.2:2.8,trim,0,.15,-(type==='Artillery'?1.9:1.25));box(pivot,.8,.7,.85,body,0,.1,-.35);for(let side of [-1,1])box(pivot,.12,.15,1.8,glow,side*.29,.22,-1.1);}
+ if(type==='Vehicle Factory'||type==='Aircraft Hangar'||type==='Repair Bay'){add(w*.64,.12,.18,glow,0,1.2,d/2+.12);for(let side of [-1,1]){add(.22,h*.78,.3,trim,side*w*.36,h*.45,-d*.18);add(.12,h*.52,.1,glow,side*w*.36,h*.48,-d*.18);}for(let q=-1;q<=1;q++)add(.12,.12,d*.7,glow,q*w*.2,.32,0);}
+ if(type==='Titan Foundry'){for(let side of [-1,1]){add(.5,h+2,.5,trim,side*w*.39,h/2+1.2,0);add(.18,1.2,.18,glow,side*w*.39,h+1.2,0);}add(w*.7,.3,.6,darkMetal,0,h+1.2,0);}
+ if(type==='Shipyard'){
+  // Orbital drydock gantry: twin launch pylons, overhead crane, keel cradle and guidance rails.
+  for(let side of [-1,1]){add(.62,h+2.2,.72,trim,side*w*.42,h/2+1.15,0);add(.22,.22,d+.8,glow,side*w*.42,h+1.6,0);add(.34,1.0,.42,darkMetal,side*w*.42,h+2.0,-d*.32);}
+  add(w*.9,.38,.72,darkMetal,0,h+2.25,0);add(w*.72,.22,.48,glow,0,h+2.48,0);
+  add(w*.72,.22,.72,trim,0,.72,0);for(let side of [-1,1]){add(.28,.5,d*.86,edgeMat,side*w*.28,.96,0);add(.12,.12,d*.78,glow,side*w*.28,1.24,0);}
+  for(let z=-d*.32;z<=d*.32;z+=d*.32){add(w*.66,.14,.22,trim,0,.66,z);}
+  for(let side of [-1,1])for(let z=-d*.4;z<=d*.4;z+=2.1)add(.12,.12,.12,glow,side*w*.48,1.35,z);
+ }
+ if(type==='Radar'){cyl(.18,.25,3,trim,0,h+1.3,0);const dish=new THREE.Mesh(new THREE.SphereGeometry(1.15,16,10,0,Math.PI*2,0,Math.PI/2),glow);dish.position.set(0,h+2.7,0);dish.rotation.x=-.5;g.add(dish);}
+ if(type==='Shield Generator'){cyl(.55,.8,1.1,darkMetal,0,h+.55,0);for(let a=0;a<6;a++){const p=new THREE.Mesh(new THREE.SphereGeometry(.16,8,6),glow);p.position.set(Math.cos(a*Math.PI/3)*1.45,h+1.5,Math.sin(a*Math.PI/3)*1.45);g.add(p);}}
+ // Every structure now has durable health and a visible team-colored health strip.
+ const structureHP=({'HQ':2400,'Power':650,'Barracks':900,'Turret':850,'Vehicle Factory':1200,'Aircraft Hangar':1100,'Titan Foundry':1400,'Shipyard':1700,'Armory':800,'Radar':600,'Shield Generator':950,'Repair Bay':1000,'Refinery':850,'Artillery':900})[type]||800;
+ const bar=new THREE.Group();bar.position.set(0,h+3.0,0);g.add(bar);
+ const barBack=new THREE.Mesh(new THREE.BoxGeometry(w*.82,.22,.12),new THREE.MeshBasicMaterial({color:0x101719}));bar.add(barBack);
+ const barFill=new THREE.Mesh(new THREE.BoxGeometry(w*.78,.13,.15),new THREE.MeshBasicMaterial({color:friendly?0x43d6d0:0xff554b}));barFill.position.z=.09;bar.add(barFill);
+ g.position.set(x,0,z);g.userData={team,type,health:structureHP,maxHealth:structureHP,alive:true,barFill,barWidth:w*.78};parent.add(g);return g
+}
+function updateResources(){const el=document.querySelector('#baseResources');if(el)el.textContent=sandboxMode?'∞':String(playerSupplies);const mode=document.querySelector('#modeLabel');if(mode)mode.textContent=sandboxMode?'SANDBOX':'SKIRMISH';const hud=document.querySelector('#hud');if(hud)hud.classList.toggle('sandbox',sandboxMode)}
+function buildPlayer(type,cost){if(!sandboxMode&&playerSupplies<cost){toast('Not enough supplies');return}const slots=[[-25,27],[-15,27],[-5,27],[5,27],[15,27],[25,27],[-25,36],[-15,36],[-5,36],[5,36],[15,36],[25,36],[-30,18],[-20,18],[-10,18],[10,18],[20,18],[30,18]];const [x,z]=slots[playerBuildCount%slots.length];if(type==='HQ'&&playerBase.children.some(o=>o.userData.type==='HQ')){toast('Command HQ already deployed');return}makeBaseStructure('blue',type,x,z,playerBase);playerBuildCount++;if(!sandboxMode)playerSupplies-=cost;updateResources();if(type==='Shipyard'&&typeof updateCarrierProductionButton==='function')updateCarrierProductionButton();toast(type+' construction complete')}
+function buildEnemyBase(){enemyBase.clear();makeBaseStructure('red','HQ',0,-39,enemyBase);makeBaseStructure('red','Power',-9,-39,enemyBase);makeBaseStructure('red','Barracks',9,-39,enemyBase);makeBaseStructure('red','Turret',-8,-29,enemyBase);makeBaseStructure('red','Turret',8,-29,enemyBase);makeBaseStructure('red','Vehicle Factory',-17,-39,enemyBase);makeBaseStructure('red','Radar',17,-39,enemyBase);enemyBuildCount=7;enemySupplies=1100;updateResources()}
+
+function buildPlayerStarterBase(){
+ playerBase.clear();
+ makeBaseStructure('blue','HQ',0,18,playerBase);
+ makeBaseStructure('blue','Power',-10,18,playerBase);
+ makeBaseStructure('blue','Power',10,18,playerBase);
+ makeBaseStructure('blue','Shipyard',0,34,playerBase);
+ playerBuildCount=0;
+ playerBase.visible=true;
+ if(typeof updateCarrierProductionButton==='function')updateCarrierProductionButton();
+}
+function enemyBuildAI(dt){if(sandboxMode||matchFinished)return;enemyBuildClock+=dt;enemyWaveClock+=dt;if(enemyBuildClock>17&&enemyBuildCount<15){enemyBuildClock=0;const types=['Power','Barracks','Turret','Vehicle Factory','Aircraft Hangar','Titan Foundry','Radar','Artillery'];const type=types[(enemyBuildCount-7)%types.length];const x=((enemyBuildCount%2)?-1:1)*(11+(enemyBuildCount%3)*4),z=-37+(enemyBuildCount%2)*7;makeBaseStructure('red',type,x,z,enemyBase);enemyBuildCount++;enemySupplies+=100;toast('Enemy AI expanded its base: '+type)}const activeHostiles=enemyUnits.filter(u=>u.visible&&u.userData.alive!==false).length;const waveCap=selectedOpponentCount*(selectedBattleSize==='large'?3:2)+5;if(enemyWaveClock>24&&activeHostiles<waveCap){enemyWaveClock=0;const kind=(activeHostiles%2)?'Raider Walker':'Raider Tank';const e=makeEnemyUnit(kind,(enemyUnits.length%2?9:-9)*MAP_SCALE,-33*MAP_SCALE);enemyUnits.push(e);units.push(e);battleObjects.push(e);scene.add(e);e.visible=true;e.userData.alive=true;toast('Enemy production: '+kind)}}
+// Hostile practice force for testing attack orders and unit combat AI.
+function makeEnemyUnit(kind,x,z){
+ const g=new THREE.Group(),red=mat(0x8f3430,.62,.35),redDark=mat(0x351f22,.7,.25),redGlow=new THREE.MeshStandardMaterial({color:0xff6655,emissive:0x8b1d18,emissiveIntensity:1.2});
+ if(kind==='Raider Tank'){
+  box(g,2.5,.8,3.7,redDark,0,.65,0);for(const side of [-1,1])box(g,.42,.7,3.5,red,side*1.35,.55,0);
+  box(g,1.75,.7,2.0,red,0,1.25,-.1);box(g,.3,.3,2.5,redDark,0,1.62,-1.35);
+ }else{
+  box(g,2.0,1.25,2.5,redDark,0,1.0,0);box(g,1.35,.65,1.5,red,0,1.85,0);
+  for(const side of [-1,1]){box(g,.35,.45,2.8,red,side*1.2,.8,0);box(g,.16,.16,.65,redGlow,side*1.25,1.2,-1.35)}
+ }
+ // Simple visible health strip above each hostile unit.
+ const barBack=box(g,2.3,.12,.12,redDark,0,3.05,0),barFill=box(g,2.1,.14,.14,redGlow,0,3.07,.08);
+ g.userData={kind,team:'red',speed:.07,health:kind==='Raider Tank'?220:160,maxHealth:kind==='Raider Tank'?220:160,damage:12,range:15,fireRate:1.35,cooldown:.4,barFill,alive:true};
+ g.position.set(x,0,z);return g;
+}
+const enemyTank=makeEnemyUnit('Raider Tank',13*MAP_SCALE,-13*MAP_SCALE),enemyWalker=makeEnemyUnit('Raider Walker',-12*MAP_SCALE,-15*MAP_SCALE);
+scene.add(carrier,titan,tank,scoutTitan,heavyTitan,artilleryTitan,supportTitan,rifleSquad,heavyGunner,rocketSpecialist,combatMedic,reconScout,enemyTank,enemyWalker);
+const friendlyUnits=[carrier,titan,tank,scoutTitan,heavyTitan,artilleryTitan,supportTitan,rifleSquad,heavyGunner,rocketSpecialist,combatMedic,reconScout],enemyUnits=[enemyTank,enemyWalker],units=[...friendlyUnits,...enemyUnits];
+document.querySelector('#unitCount').textContent=String(friendlyUnits.length);
+const carrierHoverShadow=new THREE.Mesh(new THREE.CircleGeometry(7.2,40),new THREE.MeshBasicMaterial({color:0x071317,transparent:true,opacity:.42,depthWrite:false}));carrierHoverShadow.rotation.x=-Math.PI/2;carrierHoverShadow.position.set(carrier.position.x,.055,carrier.position.z);carrierHoverShadow.visible=false;scene.add(carrierHoverShadow);
+// Selection ring and movement marker.
+const ring=new THREE.Mesh(new THREE.TorusGeometry(2.2,.09,8,48),new THREE.MeshBasicMaterial({color:0x80e5ed}));ring.rotation.x=Math.PI/2;ring.visible=false;scene.add(ring);const marker=new THREE.Mesh(new THREE.RingGeometry(.45,.72,32),new THREE.MeshBasicMaterial({color:0xf0c16d,side:THREE.DoubleSide,transparent:true,opacity:.9}));marker.rotation.x=-Math.PI/2;marker.position.y=.08;marker.visible=false;scene.add(marker);
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),groundMeshes=[ground];let selected=null,selectedUnits=[],groupSelectMode=false,moveMode=false,attackMode=false,dragging=false,lastX=0,lastY=0,dragButton=0,moved=false,dragStartX=0,dragStartY=0,touchPoints=new Map(),pinchStart=0;
+const selectRect=document.querySelector('#selectRect');
+let lastEvent=null;
+const projectiles=[];
+function fireShot(from,to,color){const shot=new THREE.Mesh(new THREE.SphereGeometry(.16,8,8),new THREE.MeshBasicMaterial({color}));shot.position.copy(from.position);shot.position.y+=from===carrier?3.2:2.2;scene.add(shot);projectiles.push({mesh:shot,target:to,speed:.9});}
+function setHealth(u){if(u.userData.barFill){const pct=Math.max(0,u.userData.health/u.userData.maxHealth);u.userData.barFill.scale.x=Math.max(.001,pct);u.userData.barFill.position.x=-(1.05*(1-pct));}}
+let matchFinished=false;
+function setStructureHealth(b){if(!b?.userData?.barFill)return;const d=b.userData,pct=Math.max(0,d.health/d.maxHealth);d.barFill.scale.x=Math.max(.001,pct);d.barFill.position.x=-(d.barWidth*.5)*(1-pct);}
+function damageStructure(building,amount){if(!building||building.userData.alive===false)return;const d=building.userData;d.health=Math.max(0,d.health-amount);setStructureHealth(building);if(d.health<=0){d.alive=false;building.visible=false;toast(d.team.toUpperCase()+' '+d.type+' DESTROYED');checkMatchResult();}}
+function checkMatchResult(){if(matchFinished||sandboxMode||!passageActive)return;const playerHQ=playerBase.children.find(b=>b.userData.type==='HQ'&&b.userData.alive!==false);const enemyHQ=enemyBase.children.find(b=>b.userData.type==='HQ'&&b.userData.alive!==false);let result='';if(!enemyHQ)result='VICTORY';else if(!playerHQ)result='DEFEAT';if(result){matchFinished=true;const panel=document.querySelector('#matchResult');document.querySelector('#matchResultTitle').textContent=result;document.querySelector('#matchResultText').textContent=result==='VICTORY'?'Enemy command HQ destroyed. The theater is secured.':'Your command HQ has been destroyed. The theater is lost.';panel.style.display='flex';}}
+document.querySelector('#matchRestart').addEventListener('click',()=>{document.querySelector('#matchResult').style.display='none';matchFinished=false;resetScene();});
+function damageUnit(target,amount){if(!target.userData.alive && target.userData.team==='red')return;target.userData.health-=amount;setHealth(target);if(target.userData.health<=0){target.userData.health=0;target.userData.alive=false;target.visible=false;target.userData.destination=null;for(const a of enemyUnits){if(a.userData.aiTarget===target)a.userData.aiTarget=null}if(selectedUnits.includes(target))selectMany(selectedUnits.filter(x=>x!==target));toast(target.userData.kind+' disabled');}}
+function toast(s){const t=document.querySelector('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',1800)}
+function selectMany(list){selectedUnits=[...new Set(list.filter(u=>u&&u.visible&&u.userData.team==='blue'&&u.userData.alive!==false))];selected=selectedUnits[0]||null;ring.visible=!!selected;if(selected){ring.position.set(selected.position.x,.13,selected.position.z);ring.scale.setScalar(selected===carrier?2.2:selected===titan?1:.75);document.querySelector('#status').textContent=selectedUnits.length>1?`SELECTED: ${selectedUnits.length} UNITS`:'SELECTED: '+selected.userData.kind;document.querySelector('#selectionInfo').textContent=selectedUnits.map(u=>u.userData.kind).join(' · ')}else{document.querySelector('#status').textContent='SELECT A UNIT';document.querySelector('#selectionInfo').textContent='No units selected.'}}
+function select(u){selectMany(u?[u]:[])}
+function setPointer(e){const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera)}
+function issueMove(point){if(!selectedUnits.length)return;const n=selectedUnits.length,cols=Math.min(5,Math.ceil(Math.sqrt(n))),rows=Math.ceil(n/cols),spacing=selectedUnits.some(u=>u.userData.unitClass==='infantry')?2.15:3.5;let cx=0,cz=0;for(const u of selectedUnits){cx+=u.position.x;cz+=u.position.z}cx/=n;cz/=n;let fx=point.x-cx,fz=point.z-cz,fl=Math.hypot(fx,fz)||1;fx/=fl;fz/=fl;const rx=fz,rz=-fx;selectedUnits.forEach((u,i)=>{const row=Math.floor(i/cols),col=i%cols,items=Math.min(cols,n-row*cols);const side=(col-(items-1)/2)*spacing,back=(row-(rows-1)/2)*spacing;u.userData.destination=new THREE.Vector3(point.x+rx*side-fx*back,0,point.z+rz*side-fz*back);u.userData.attackTarget=null});marker.position.set(point.x,.09,point.z);marker.visible=true;moveMode=false;document.querySelector('#move').classList.remove('active');toast(n>1?`Formation move order issued · ${n} units`:'Movement order issued')}
+function issueAttack(targetUnit){if(!selectedUnits.length||!targetUnit||targetUnit.userData.team!=='red')return;selectedUnits.forEach(u=>{u.userData.attackTarget=targetUnit;delete u.userData.destination});attackMode=false;document.querySelector('#attack').classList.remove('active');toast(`Attack order issued · ${selectedUnits.length} units`)}
+// Art-of-War-style touch navigation: one-finger drag pans the battlefield;
+// a tap selects/commands, while a two-finger pinch controls zoom.
+let tapCandidate=true,panVelocityX=0,panVelocityY=0;
+function panCamera(dx,dy){
+ const scale=Math.max(.018,radius*.00155);
+ const rightX=Math.cos(azimuth),rightZ=-Math.sin(azimuth);
+ const forwardX=Math.sin(azimuth),forwardZ=Math.cos(azimuth);
+ // Inverted drag: the camera travels opposite to the finger on both axes.
+ target.x+=(rightX*dx-forwardX*dy*.72)*scale;
+ target.z+=(rightZ*dx-forwardZ*dy*.72)*scale;
+ updateCamera();
+}
+function onDown(e){
+ lastEvent=e;canvas.setPointerCapture?.(e.pointerId);
+ touchPoints.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(touchPoints.size===1){dragging=true;moved=false;tapCandidate=true;panVelocityX=0;panVelocityY=0;lastX=e.clientX;lastY=e.clientY;dragStartX=e.clientX;dragStartY=e.clientY;dragButton=e.button;}
+ else {dragging=false;moved=true;tapCandidate=false;pinchStart=0;}
+}
+function onMove(e){
+ if(touchPoints.has(e.pointerId))touchPoints.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(touchPoints.size>=2){
+  const a=[...touchPoints.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+  if(pinchStart){radius=Math.max(18,Math.min(150,radius-(d-pinchStart)*.12));updateCamera();}
+  pinchStart=d;moved=true;tapCandidate=false;return;
+ }
+ if(!dragging||!touchPoints.has(e.pointerId))return;
+ const dx=e.clientX-lastX,dy=e.clientY-lastY;
+ if(Math.abs(e.clientX-dragStartX)+Math.abs(e.clientY-dragStartY)>7){moved=true;tapCandidate=false;}
+ if(moved){panCamera(dx,dy);panVelocityX=dx*.22;panVelocityY=dy*.22;}
+ lastX=e.clientX;lastY=e.clientY;
+}
+function onUp(e){
+ const wasSingle=touchPoints.size===1;
+ touchPoints.delete(e.pointerId);if(touchPoints.size<2)pinchStart=0;
+ if(touchPoints.size===1){const remaining=[...touchPoints.values()][0];lastX=remaining.x;lastY=remaining.y;dragStartX=remaining.x;dragStartY=remaining.y;dragging=true;moved=true;tapCandidate=false;return;}
+ if(!wasSingle||!dragging){dragging=false;return;}dragging=false;
+ if(moved||!tapCandidate)return;
+ lastEvent=e;setPointer(e);
+ const unitHits=raycaster.intersectObjects(units.filter(u=>u.visible&&u.userData.alive!==false),true);
+ let found=null;if(unitHits.length){let o=unitHits[0].object;while(o&&!units.includes(o))o=o.parent;found=o;}
+ if(found&&found.userData.team==='red'&&selectedUnits.length){issueAttack(found);return;}
+ if(found&&found.userData.team==='blue'){
+  if(groupSelectMode||e.shiftKey||e.ctrlKey||e.metaKey){const next=selectedUnits.includes(found)?selectedUnits.filter(x=>x!==found):[...selectedUnits,found];selectMany(next);}
+  else if(!selectedUnits.includes(found))select(found);
+  return;
+ }
+ const hits=raycaster.intersectObject(ground);
+ if(hits.length&&selectedUnits.length&&(moveMode||(!attackMode&&selectedUnits.length))){issueMove(hits[0].point);return;}
+ if(hits.length&&!selectedUnits.length)select(null);
+}
+canvas.addEventListener('pointerdown',onDown);canvas.addEventListener('pointermove',onMove);canvas.addEventListener('pointerup',onUp);canvas.addEventListener('pointercancel',onUp);canvas.addEventListener('contextmenu',e=>e.preventDefault());canvas.addEventListener('wheel',e=>{radius=Math.max(18,Math.min(150,radius+e.deltaY*.035));updateCamera()},{passive:true});
+document.querySelector('#groupSelect').onclick=()=>{groupSelectMode=!groupSelectMode;document.querySelector('#groupSelect').textContent='GROUP SELECT: '+(groupSelectMode?'ON':'OFF');document.querySelector('#groupSelect').classList.toggle('active',groupSelectMode);toast(groupSelectMode?'Tap friendly units to add/remove them from your group':'Group selection disabled')};
+document.querySelector('#move').onclick=()=>{if(!selectedUnits.length){toast('Select friendly units first');return}attackMode=false;document.querySelector('#attack').classList.remove('active');moveMode=!moveMode;document.querySelector('#move').classList.toggle('active',moveMode);document.querySelector('#status').textContent=moveMode?'MOVE MODE: tap a destination':'UNIT GROUP SELECTED'};
+document.querySelector('#attack').onclick=()=>{if(!selectedUnits.length){toast('Select friendly units first');return}moveMode=false;document.querySelector('#move').classList.remove('active');attackMode=!attackMode;document.querySelector('#attack').classList.toggle('active',attackMode);document.querySelector('#status').textContent=attackMode?'ATTACK MODE: tap a red enemy':'UNIT GROUP SELECTED'};
+document.querySelector('#rotate').onclick=()=>{azimuth=Math.PI/4;elevation=.78;target.set(0,0,0);radius=66;updateCamera()};document.querySelector('#zoomIn').onclick=()=>{radius=Math.max(15,radius-4);updateCamera()};document.querySelector('#zoomOut').onclick=()=>{radius=Math.min(145,radius+7);updateCamera()};
+document.querySelector('#panLeft').onclick=()=>{target.x-=5;updateCamera()};document.querySelector('#panRight').onclick=()=>{target.x+=5;updateCamera()};document.querySelector('#panUp').onclick=()=>{target.z-=5;updateCamera()};document.querySelector('#panDown').onclick=()=>{target.z+=5;updateCamera()};
+function resetScene(){matchFinished=false;document.querySelector('#matchResult').style.display='none';buildPlayerStarterBase();playerSupplies=sandboxMode?999999999:1200;if(!sandboxMode)buildEnemyBase();enemyBase.visible=!sandboxMode;updateResources();const starts=new Map([[carrier,new THREE.Vector3(-14*MAP_SCALE,7.4,5*MAP_SCALE)],[titan,new THREE.Vector3(2*MAP_SCALE,0,3*MAP_SCALE)],[tank,new THREE.Vector3(9*MAP_SCALE,0,9*MAP_SCALE)],[scoutTitan,new THREE.Vector3(-8*MAP_SCALE,0,7*MAP_SCALE)],[heavyTitan,new THREE.Vector3(-2*MAP_SCALE,0,13*MAP_SCALE)],[artilleryTitan,new THREE.Vector3(7*MAP_SCALE,0,15*MAP_SCALE)],[supportTitan,new THREE.Vector3(13*MAP_SCALE,0,4*MAP_SCALE)]]);for(const u of friendlyUnits){if(starts.has(u))u.position.copy(starts.get(u));else if(u.userData.unitClass==='infantry'){const k=friendlyUnits.indexOf(u)-7;u.position.set((-4+(k%3)*3)*MAP_SCALE,0,(8+Math.floor(k/3)*3)*MAP_SCALE)}u.userData.health=u.userData.maxHealth;u.visible=true;u.userData.alive=true;u.userData.attackTarget=null;u.userData.cooldown=0;delete u.userData.destination}updateForceCount();enemyTank.position.set((selectedMap==='passage'?-9:13)*MAP_SCALE,0,(selectedMap==='passage'?-33:-13)*MAP_SCALE);enemyWalker.position.set((selectedMap==='passage'?9:-12)*MAP_SCALE,0,(selectedMap==='passage'?-35:-15)*MAP_SCALE);for(const e of enemyUnits){e.userData.health=e.userData.maxHealth;e.userData.alive=true;e.visible=!sandboxMode&&enemyUnits.indexOf(e)<selectedOpponentCount*(selectedBattleSize==='large'?3:2);e.userData.cooldown=.4;setHealth(e)}select(null);groupSelectMode=false;document.querySelector('#groupSelect').textContent='GROUP SELECT: OFF';document.querySelector('#groupSelect').classList.remove('active');moveMode=false;attackMode=false;document.querySelector('#move').classList.remove('active');document.querySelector('#attack').classList.remove('active');marker.visible=false;toast('Battlefield reset')}
+document.querySelector('#reset').onclick=resetScene;const buildingCosts={'HQ':500,'Power':150,'Barracks':250,'Turret':200,'Vehicle Factory':350,'Aircraft Hangar':400,'Titan Foundry':600,'Shipyard':700,'Armory':300,'Radar':225,'Shield Generator':375,'Repair Bay':325,'Refinery':275,'Artillery':450};document.querySelectorAll('[data-build]').forEach(b=>b.addEventListener('click',()=>buildPlayer(b.dataset.build,buildingCosts[b.dataset.build])));
+function updateForceCount(){const el=document.querySelector('#unitCount');if(el)el.textContent=String(friendlyUnits.filter(u=>u.visible&&u.userData.alive!==false).length)}
+function trainInfantry(kind){const cost=({'Frontier Rifleman':85,'Heavy Gunner':145,'Rocket Specialist':165,'Combat Medic':125,'Recon Scout':115})[kind];if(friendlyUnits.filter(u=>u.userData.alive!==false).length>=50){toast('Force limit reached · 50 units');return}if(!sandboxMode&&playerSupplies<cost){toast('Not enough supplies');return}if(!sandboxMode)playerSupplies-=cost;updateResources();const u=makeInfantry(kind);u.scale.setScalar(1.55);deployProducedUnit(u,kind,'Barracks')}
+function deployProducedUnit(u,label,requiredBuilding){
+ if(friendlyUnits.filter(v=>v.userData.alive!==false).length>=50){toast('Force limit reached · 50 units');return}
+ u.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});
+ const preferred=requiredBuilding||'HQ';
+ const matching=playerBase.children.filter(o=>o.userData.type===preferred);
+ const hq=playerBase.children.filter(o=>o.userData.type==='HQ');
+ const source=matching[matching.length-1]||hq[hq.length-1];
+ const actualType=source?.userData.type||'HQ';
+ const depth=({'HQ':7,'Power':4.5,'Barracks':5,'Vehicle Factory':7,'Aircraft Hangar':10,'Titan Foundry':8,'Shipyard':8})[actualType]||7;
+ const count=friendlyUnits.filter(v=>v.userData.alive!==false&&v.userData.spawnBuilding===actualType).length;
+ const lane=(count%5-2)*3.2, row=Math.floor(count/5)*3.4;
+ const airUnit=u.userData.unitClass==='air';const capitalUnit=u.userData.unitClass==='capitalShip';const spawnY=capitalUnit?8.1:airUnit?4.2:0;u.position.set(((source?.position.x||0)+lane)*MAP_SCALE,spawnY,((source?.position.z||0)+depth/2+4+row)*MAP_SCALE);u.userData.baseFlightY=spawnY;
+ u.userData.spawnBuilding=actualType;
+ u.visible=true;u.userData.alive=true;u.userData.team='blue';
+ scene.add(u);friendlyUnits.push(u);units.push(u);battleObjects.push(u);
+ updateForceCount();toast(label+' deployed')
+}
+function trainAdditionalUnit(kind){const costs={'Frontier Battle Tank':260,'Atlas Vanguard Titan':520,'Strider Recon Titan':480,'Ogre Siege Titan':680,'Longbow Artillery Titan':620,'Aegis Support Titan':600};const cost=costs[kind];if(friendlyUnits.filter(u=>u.userData.alive!==false).length>=50){toast('Force limit reached · 50 units');return}if(!sandboxMode&&playerSupplies<cost){toast('Not enough supplies');return}if(!sandboxMode)playerSupplies-=cost;updateResources();let u;if(kind==='Frontier Battle Tank'){u=makeTank();u.userData.health=u.userData.maxHealth=230;u.userData.damage=25;u.scale.setScalar(1.05)}else if(kind==='Atlas Vanguard Titan'){u=makeTitan();u.position.set(0,0,0)}else if(kind==='Strider Recon Titan')u=makeTitanVariant(kind,0,0,'scout');else if(kind==='Ogre Siege Titan')u=makeTitanVariant(kind,0,0,'heavy');else if(kind==='Longbow Artillery Titan')u=makeTitanVariant(kind,0,0,'artillery');else u=makeTitanVariant(kind,0,0,'support');deployProducedUnit(u,kind,kind==='Frontier Battle Tank'?'Vehicle Factory':'Titan Foundry')}
+document.querySelectorAll('[data-troop]').forEach(b=>b.addEventListener('click',()=>trainInfantry(b.dataset.troop)));
+// Expanded production roster: these are real constructors already present in this build.
+const productionDock=document.querySelector('#controls');const productionHeader=document.createElement('div');productionHeader.className='productionCategory';productionHeader.dataset.section='troops';productionHeader.style.cssText='flex-basis:100%;font-size:10px;letter-spacing:.16em;color:#e3c58d;font-weight:950;padding:6px 3px 2px;border-top:1px solid #607579';productionHeader.textContent='VEHICLES & TITANS · PRODUCTION';productionDock.appendChild(productionHeader);
+for(const [kind,label,cost] of [['Frontier Battle Tank','BATTLE TANK',260],['Atlas Vanguard Titan','ATLAS TITAN',520],['Strider Recon Titan','STRIDER TITAN',480],['Ogre Siege Titan','OGRE TITAN',680],['Longbow Artillery Titan','LONGBOW TITAN',620],['Aegis Support Titan','AEGIS TITAN',600]]){const b=document.createElement('button');b.type='button';b.dataset.section='troops';b.textContent=label+' · '+cost;b.title='Produce '+kind;b.addEventListener('click',()=>trainAdditionalUnit(kind));productionDock.appendChild(b)}
+// Capital-ship production is unlocked by constructing a Shipyard.
+const carrierProductionButton=document.createElement('button');carrierProductionButton.type='button';carrierProductionButton.dataset.section='troops';carrierProductionButton.textContent='MACALLAN CARRIER · 450';carrierProductionButton.title='Requires a completed Shipyard';carrierProductionButton.addEventListener('click',trainCarrier);productionDock.appendChild(carrierProductionButton);
+function hasPlayerShipyard(){return playerBase.children.some(o=>o.userData.type==='Shipyard')}
+function updateCarrierProductionButton(){const ready=hasPlayerShipyard();carrierProductionButton.disabled=!ready;carrierProductionButton.style.opacity=ready?'1':'.48';carrierProductionButton.textContent=ready?'MACALLAN CARRIER · 450':'MACALLAN CARRIER · BUILD SHIPYARD';carrierProductionButton.title=ready?'Produce a MacAllan-Class Carrier':'Requires a completed Shipyard'}
+function trainCarrier(){if(!hasPlayerShipyard()){toast('Build a Shipyard first');return}if(friendlyUnits.filter(u=>u.userData.alive!==false).length>=50){toast('Force limit reached · 50 units');return}if(!sandboxMode&&playerSupplies<450){toast('Not enough supplies · Carrier costs 450');return}if(!sandboxMode)playerSupplies-=450;updateResources();const ship=makeCarrier();ship.userData.health=ship.userData.maxHealth=1500;ship.userData.team='blue';ship.userData.alive=true;ship.userData.unitClass='capitalShip';const yards=playerBase.children.filter(o=>o.userData.type==='Shipyard');const yard=yards[yards.length-1];const built=friendlyUnits.filter(u=>u.userData.kind==='MacAllan-Class Carrier').length;ship.position.set((yard.position.x+(built%3-1)*13)*MAP_SCALE,8.1,(yard.position.z+16+Math.floor(built/3)*18)*MAP_SCALE);ship.visible=true;ship.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false}});scene.add(ship);friendlyUnits.push(ship);units.push(ship);battleObjects.push(ship);updateForceCount();toast('MACALLAN-CLASS CARRIER constructed · Shipyard production complete')}
+updateCarrierProductionButton();
+// Build 4.8: articulated Titan locomotion, multi-class movement animation, and support-unit healing.
+const expandedRoster=[
+ ['Sparrow Interceptor','FIGHTER',180,'Aircraft Hangar','air','scout'],['Vulture Strike Fighter','FIGHTER',220,'Aircraft Hangar','air','fighter'],['Hammerhead Heavy Bomber','FIGHTER',340,'Aircraft Hangar','air','bomber'],['Hornet Gunship','FIGHTER',290,'Aircraft Hangar','air','gunship'],['Spectre Electronic Drone','FIGHTER',260,'Aircraft Hangar','air','support'],
+ ['Bulldog Light Recon Tank','TANK',210,'Vehicle Factory','ground','scout'],['Titan-X Main Battle Tank','TANK',320,'Vehicle Factory','ground','tank'],['Bastion Siege Tank','TANK',430,'Vehicle Factory','ground','siege'],['Hydra Flak Tank','TANK',350,'Vehicle Factory','ground','flak'],['Aegis Shield / Repair Crawler','TANK',390,'Vehicle Factory','ground','support'],
+ ['Wasp Light Scout Heli','VTOL',240,'Aircraft Hangar','air','scout'],['Viper Attack Gunship','VTOL',330,'Aircraft Hangar','air','gunship'],['Goliath Heavy Transport','VTOL',420,'Aircraft Hangar','air','transport'],['Valkyrie Tilt-Rotor Gunship','VTOL',390,'Aircraft Hangar','air','gunship'],['Nimbus Sensor / ECM Heli','VTOL',310,'Aircraft Hangar','air','support'],
+ ['Vanguard Strike Cruiser','CRUISER',650,'Shipyard','capital','cruiser'],['Sentinel Flak Cruiser','CRUISER',690,'Shipyard','capital','flak'],['Eclipse Rail-Cruiser','CRUISER',760,'Shipyard','capital','rail'],['Aegis Fleet Support Cruiser','CRUISER',720,'Shipyard','capital','support'],
+ ['Ironclad Heavy Battleship','BATTLESHIP',1050,'Shipyard','capital','battleship'],['Leviathan Dreadnought','BATTLESHIP',1450,'Shipyard','capital','dreadnought'],['Broadside Missile Battleship','BATTLESHIP',1200,'Shipyard','capital','missile'],['Nemesis Siege Battleship','BATTLESHIP',1320,'Shipyard','capital','siege'],
+ ['Wasp Escort Pocket-Carrier','CARRIER',900,'Shipyard','capital','carrier'],['Titan Supercarrier','CARRIER',1800,'Shipyard','capital','supercarrier'],['Hive Drone Carrier','CARRIER',1450,'Shipyard','capital','dronecarrier'],['Armonda-Class Carrier','CARRIER',2200,'Shipyard','capital','armonda']
+];
+function makeExpandedUnit(name,category,role){
+ const g=new THREE.Group(),darkMat=mat(0x202a2d,.72,.42),upperMat=mat(0x354246,.55,.62),bodyColor=category==='FIGHTER'?0x647f83:category==='TANK'?0x596b55:category==='VTOL'?0x65716e:0x59645f,bodyMat=mat(bodyColor,.62,.38),accentColor=role==='scout'?0x7ce8ed:role==='support'?0x65b9ef:role==='siege'||role==='bomber'?0xd6aa45:role==='flak'?0xc75c52:0xc17e4b,accent=new THREE.MeshStandardMaterial({color:accentColor,emissive:accentColor,emissiveIntensity:.38});
+ const add=(w,h,d,m,x,y,z)=>box(g,w,h,d,m,x,y,z);const wheels=[];
+ let scale=1,health=200,damage=18,range=15,speed=.1,fireRate=1.1;
+ if(category==='FIGHTER'||category==='VTOL'){
+  const heli=category==='VTOL';add(heli?1.5:1.1,.55,heli?3.5:4.5,bodyMat,0,0,0);add(heli?2.7:2.0,.18,heli?1.0:1.35,accent,0,.08,-.2);
+  if(heli){add(.35,.18,3.2,darkMat,0,.18,1.8);const rotor=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,.035,24),new THREE.MeshBasicMaterial({color:0x9cb4b6,transparent:true,opacity:.28}));rotor.position.y=.42;g.add(rotor);g.userData.rotor=rotor;}
+  else {for(const side of [-1,1])add(.16,.12,1.25,accent,side*.85,.1,.25);}
+  add(.28,.2,.65,accent,0,.08,-2.25);health=category==='VTOL'?210:125;damage=category==='VTOL'?22:17;range=category==='VTOL'?16:19;speed=category==='VTOL'?.14:.2;g.position.y=heli?3.1:4.2;
+ }else if(category==='TANK'){
+  add(2.6,.65,3.8,darkMat,0,.48,0);for(const side of [-1,1]){add(.48,.72,3.55,bodyMat,side*1.35,.48,0);for(let k=-1;k<=1;k++){add(.5,.12,.18,accent,side*1.36,.9,k*1.05);const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.23,.23,.14,10),darkMat);wheel.rotation.z=Math.PI/2;wheel.position.set(side*1.62,.42,k*1.05);g.add(wheel);wheels.push(wheel)}add(.16,.42,2.7,accent,side*1.48,.54,0)}add(1.8,.55,2.05,bodyMat,0,1.02,-.1);add(1.35,.12,1.35,accent,0,1.34,-.15);add(.34,.28,2.4,darkMat,0,1.28,-1.45);add(.22,.16,2.8,accent,0,1.3,-2.65);health=role==='siege'?420:role==='support'?310:role==='scout'?160:280;damage=role==='flak'?25:role==='siege'?38:23;range=role==='siege'?25:role==='flak'?20:15;speed=role==='scout'?.15:.075;
+ }else{
+  // Build 4.10: capital ships receive role-specific silhouettes and equipment.
+  // Forward direction is -Z; each class has a different hull plan, not a recolor.
+  const capital=category==='CRUISER'||category==='BATTLESHIP'||category==='CARRIER';
+  const cruiser=category==='CRUISER', battleship=category==='BATTLESHIP', carrier=category==='CARRIER';
+  const L=cruiser?9:battleship?14:16, W=cruiser?3.1:battleship?5.3:6;
+  const hull=(w,h,d,m,x=0,y=0,z=0)=>add(w,h,d,m,x,y,z);
+  const turret=(x,z,size=.7,barrels=1)=>{const t=new THREE.Group();t.position.set(x,.82,z);g.add(t);hull(size,.32,size,darkMat,x,.82,z);for(let b=0;b<barrels;b++)hull(.13,.13,1.25,accent,x+(b-(barrels-1)/2)*.22,1.0,z-.72);};
+  // Main armored keel and raised command spine.
+  hull(W,.72,L,bodyMat,0,0,0);hull(W*.7,.34,L*.68,darkMat,0,.48,.05);
+  hull(W*.34,.32,L*.42,accent,0,.72,-.18);
+  // Tapered prow and aft engine block create a recognizable spacecraft profile.
+  hull(W*.72,.48,2.4,upperMat,0,.12,-L*.39);hull(W*.88,.58,2.0,darkMat,0,.08,L*.39);
+  if(cruiser){
+   if(role==='flak'){
+    // Sentinel: broad defensive shoulders with dense, paired flak emplacements.
+    hull(W*1.28,.28,L*.52,upperMat,0,.2,.05);
+    for(const side of [-1,1])for(let k=0;k<4;k++){hull(.8,.42,1.15,accent,side*W*.58,.48,-3.1+k*2.0);turret(side*W*.58,-3.1+k*2.0,.58,2)}
+    scale=1.18;health=760;damage=34;range=23;speed=.048;
+   }else if(role==='rail'){
+    // Eclipse: narrow spear-like hull with a long central spinal rail accelerator.
+    hull(.72,.5,L*.92,accent,0,.75,-.05);hull(.34,.28,L*.78,darkMat,0,1.0,-.1);
+    for(const side of [-1,1]){hull(.52,.3,L*.46,upperMat,side*W*.38,.12,.12);hull(.18,.2,2.8,accent,side*.72,.35,-2.8)}
+    turret(0,2.0,.62,2);scale=1.16;health=690;damage=52;range=34;speed=.058;
+   }else if(role==='support'){
+    // Aegis: wide, layered rescue hull with visible sensor/repair modules.
+    hull(W*1.35,.32,L*.56,upperMat,0,.18,.2);
+    for(const side of [-1,1]){hull(1.15,.7,3.2,accent,side*W*.58,.48,.5);hull(.7,.45,2.0,upperMat,side*W*.58,.95,.5);}
+    for(let k=0;k<3;k++){const pod=new THREE.Mesh(new THREE.SphereGeometry(.38,10,8),accent);pod.position.set(0,1.1,-2+k*2.1);g.add(pod)}
+    scale=1.17;health=850;damage=22;range=20;speed=.05;
+   }else{
+    // Vanguard: fast attack cruiser, swept side wings and forward gun batteries.
+    for(const side of [-1,1]){hull(2.1,.25,4.8,upperMat,side*W*.78,.05,.15);hull(.5,.38,2.4,accent,side*W*1.05,.22,-1.25);turret(side*W*.42,-2.4,.68,2)}
+    turret(0,2.4,.72,2);scale=1.15;health=680;damage=38;range=25;speed=.065;
+   }
+  }else if(battleship){
+   if(role==='dreadnought'){
+    // Leviathan: exceptionally long, deep armored keel and oversized forward gun.
+    hull(W*1.22,.65,L*1.16,upperMat,0,-.02,0);hull(W*.5,.62,L*1.02,darkMat,0,.68,-.08);
+    for(const side of [-1,1]){hull(1.8,.7,L*.62,bodyMat,side*W*.55,.05,.12);for(let k=0;k<3;k++)turret(side*W*.58,-4+k*4.1,.95,2)}
+    hull(1.1,.8,5.8,accent,0,.78,-L*.42);scale=1.62;health=1900;damage=68;range=38;speed=.022;
+   }else if(role==='missile'){
+    // Broadside: wide launch shoulders with visible recessed missile-cell grids.
+    hull(W*1.5,.3,L*.7,upperMat,0,.16,.1);
+    for(const side of [-1,1]){hull(2.2,.55,L*.66,darkMat,side*W*.68,.48,.05);for(let r=0;r<3;r++)for(let c=0;c<4;c++)hull(.34,.12,.42,accent,side*(W*.68-0.72+c*.48),.79,-3.4+r*2.5)}
+    turret(0,3.2,.85,2);scale=1.48;health=1350;damage=62;range=36;speed=.027;
+   }else if(role==='siege'){
+    // Nemesis: compact armored artillery platform with a huge elevated siege cannon.
+    hull(W*1.12,.48,L*.84,upperMat,0,.08,.08);hull(2.0,1.0,5.8,darkMat,0,.92,-1.0);
+    hull(.9,.9,7.2,accent,0,1.25,-5.0);hull(1.45,.65,2.0,bodyMat,0,1.02,-8.0);
+    for(const side of [-1,1]){hull(1.0,.5,4.2,upperMat,side*W*.58,.1,1.0);turret(side*W*.48,3.4,.75,1)}
+    scale=1.5;health=1500;damage=76;range=42;speed=.024;
+   }else{
+    // Ironclad: balanced heavy line battleship with layered side armor and turrets.
+    hull(W*1.18,.45,L*.72,upperMat,0,.12,.05);
+    for(const side of [-1,1]){hull(1.25,.8,L*.58,bodyMat,side*W*.58,.02,.05);for(let k=0;k<3;k++)turret(side*W*.58,-4+k*4,.86,2)}
+    turret(0,-4,.85,2);turret(0,4,.85,2);scale=1.45;health=1250;damage=50;range=32;speed=.03;
+   }
+  }else{
+   if(role==='dronecarrier'){
+    // Hive: modular hex-like drone pods orbit a compact central command hull.
+    hull(W*.72,.7,L*.76,upperMat,0,.15,0);
+    for(let i=0;i<6;i++){const a=i*Math.PI/3,x=Math.cos(a)*W*.82,z=Math.sin(a)*L*.25;hull(1.65,.75,2.7,bodyMat,x,.3,z);hull(.9,.18,1.3,accent,x,.78,z);}
+    hull(1.5,.6,4.0,darkMat,0,.9,-1.0);scale=1.42;health=1550;damage=32;range=26;speed=.034;
+   }else if(role==='supercarrier'){
+    // Titan Supercarrier: massive twin flight decks, broad shoulders and tall hangar spine.
+    hull(W*1.55,.55,L*1.08,upperMat,0,.05,.05);
+    for(const side of [-1,1]){hull(3.2,.32,L*.82,bodyMat,side*W*.72,.42,.05);hull(2.45,.18,L*.72,accent,side*W*.72,.68,-.1);}
+    hull(W*.48,1.15,L*.72,darkMat,0,1.0,.12);for(let k=0;k<5;k++)hull(1.2,.5,1.3,accent,0,1.7,-5+k*2.5);
+    scale=1.85;health=2400;damage=38;range=29;speed=.022;
+   }else{
+    // Wasp Pocket Carrier: compact wedge hull with a single recessed launch bay.
+    hull(W*.92,.35,L*.92,upperMat,0,.1,0);hull(W*.42,.55,L*.7,darkMat,0,.62,.05);
+    hull(W*.7,.12,L*.52,accent,0,.91,.1);hull(W*.5,.4,2.2,bodyMat,0,1.0,-3.0);
+    for(const side of [-1,1]){hull(.8,.42,3.0,bodyMat,side*W*.53,.1,1.4);turret(side*W*.45,4.0,.55,1)}
+    scale=1.3;health=1050;damage=30;range=24;speed=.04;
+   }
+  }
+  // Build 4.12: shared Armada-Class design language, without copying its silhouette.
+  // Fleet-wide cues: layered angular armor, a raised dorsal command spine,
+  // cyan-teal running lights, recessed service bays and protected engine housings.
+  const fleetGlow=new THREE.MeshStandardMaterial({color:0x70e7df,emissive:0x159c99,emissiveIntensity:1.05,metalness:.42,roughness:.28});
+  const fleetTrim=mat(0x536c6d,.48,.66);
+  // Raised dorsal spine; length and width adapt to each ship class.
+  hull(W*.22,.22,L*.62,fleetTrim,0,.82,-.02);
+  hull(W*.10,.12,L*.48,fleetGlow,0,.96,-.04);
+  // Segmented armored shoulders make the fleet feel manufactured by one navy.
+  for(const side of [-1,1]){
+   const segments=carrier?5:battleship?4:3;
+   for(let k=0;k<segments;k++){
+    const z=-L*.34+k*(L*.68/(segments-1));
+    const plate=hull(W*.22,.20,L*.105,upperMat,side*W*.48,.48,z);
+    plate.rotation.y=side*.035;
+    hull(.075,.075,L*.075,fleetGlow,side*W*.60,.60,z-.08);
+   }
+   // Recessed side service trenches and small running lights.
+   hull(.10,.12,L*.50,darkMat,side*W*.51,.24,.02);
+   hull(.065,.075,L*.38,fleetGlow,side*W*.535,.34,-.02);
+  }
+  // A compact bridge/sensor block sits aft of the prow; its proportions vary by role.
+  const bridgeW=role==='dreadnought'?W*.34:carrier?W*.28:W*.24;
+  const bridgeL=role==='rail'?L*.16:carrier?L*.20:L*.17;
+  hull(bridgeW,.34,bridgeL,darkMat,0,1.02,L*.12);
+  hull(bridgeW*.78,.10,bridgeL*.72,fleetTrim,0,1.25,L*.12);
+  hull(bridgeW*.55,.055,bridgeL*.48,fleetGlow,0,1.32,L*.12);
+  // Small protected armor blocks frame the engine section.
+  for(const side of [-1,1]){
+   hull(W*.16,.34,L*.13,bodyMat,side*W*.39,.12,L*.39);
+   hull(W*.10,.08,L*.09,fleetGlow,side*W*.39,.34,L*.39);
+  }
+  // Individual engine bells and glow strips are placed after the class silhouette.
+  const engineCount=carrier?5:battleship?4:3;
+  for(let e=0;e<engineCount;e++){const x=(e-(engineCount-1)/2)*(W*.34);const bell=new THREE.Mesh(new THREE.CylinderGeometry(.28,.42,.8,10),darkMat);bell.rotation.x=Math.PI/2;bell.position.set(x,.12,L*.49);g.add(bell);const glow=new THREE.Mesh(new THREE.SphereGeometry(.2,8,6),accent);glow.position.set(x,.12,L*.49+.38);g.add(glow)}
+  g.position.y=8.1;
+ }
+ g.scale.setScalar(scale);g.userData={kind:name,team:'blue',baseFlightY:category==='CARRIER'||category==='CRUISER'||category==='BATTLESHIP'?8.1:category==='FIGHTER'?4.2:category==='VTOL'?3.1:0,unitClass:category==='CARRIER'?'capitalShip':category==='CRUISER'||category==='BATTLESHIP'?'capitalShip':category==='FIGHTER'||category==='VTOL'?'air':'vehicle',speed,health,maxHealth:health,damage,range,fireRate,cooldown:.4,alive:true,role,wheels:category==='TANK'?wheels:undefined};return g;
+}
+function hasProductionBuilding(type){return playerBase.children.some(o=>o.userData.type===type)}
+function trainExpandedUnit(item){const [name,category,cost,building,unitClass,role]=item;if(!hasProductionBuilding(building)){toast('Build a '+building+' first');return}if(!sandboxMode&&playerSupplies<cost){toast('Not enough supplies · '+cost+' required');return}if(friendlyUnits.filter(u=>u.userData.alive!==false).length>=50){toast('Force limit reached · 50 units');return}if(!sandboxMode)playerSupplies-=cost;updateResources();if(role==='armonda'){const ship=makeCarrier();ship.userData.kind='Armonda-Class Carrier';ship.userData.health=ship.userData.maxHealth=2200;ship.userData.damage=48;ship.userData.range=30;ship.userData.speed=.038;ship.userData.unitClass='capitalShip';ship.userData.team='blue';ship.userData.alive=true;deployProducedUnit(ship,name,building);return}deployProducedUnit(makeExpandedUnit(name,category,role),name,building)}
+const rosterSections=[['FIGHTERS · AIRCRAFT HANGAR','FIGHTER'],['TANKS · VEHICLE FACTORY','TANK'],['HELICOPTERS & VTOL · AIRCRAFT HANGAR','VTOL'],['CRUISERS · SHIPYARD','CRUISER'],['BATTLESHIPS · SHIPYARD','BATTLESHIP'],['ADDITIONAL CARRIERS · SHIPYARD','CARRIER']];
+for(const [heading,category] of rosterSections){const h=document.createElement('div');h.dataset.section='troops';h.style.cssText='flex-basis:100%;font-size:10px;letter-spacing:.13em;color:#e3c58d;font-weight:950;padding:7px 3px 2px;border-top:1px solid #607579';h.textContent=heading;productionDock.appendChild(h);for(const item of expandedRoster.filter(x=>x[1]===category)){const b=document.createElement('button');b.type='button';b.dataset.section='troops';b.textContent=item[0].replace(' Class','').toUpperCase()+' · '+item[2];b.title='Requires '+item[3];b.addEventListener('click',()=>trainExpandedUnit(item));productionDock.appendChild(b)}}
+// Build 2.3 command-center environment. The opening camera move plays automatically on entry.
+const battleStart={carrier:new THREE.Vector3(carrier.position.x,7.4,carrier.position.z),carrierScale:carrier.scale.clone(),titan:titan.position.clone(),tank:tank.position.clone()};
+const commandCenter=new THREE.Group();scene.add(commandCenter);
+// Distant planet and starfield give the panoramic command windows a true orbital view.
+const planetMat=new THREE.MeshStandardMaterial({color:0x315d70,roughness:1,metalness:0});const planet=new THREE.Mesh(new THREE.SphereGeometry(22,40,28),planetMat);planet.position.set(2,-4,-112);planet.receiveShadow=true;commandCenter.add(planet);const planetGlow=new THREE.Mesh(new THREE.SphereGeometry(22.8,32,24),new THREE.MeshBasicMaterial({color:0x4a9ab2,side:THREE.BackSide,transparent:true,opacity:.12}));planetGlow.position.copy(planet.position);commandCenter.add(planetGlow);const starsGeo=new THREE.BufferGeometry();const starPositions=[];for(let i=0;i<260;i++){const a=Math.random()*Math.PI*2,yy=(Math.random()-.5)*75,rr=55+Math.random()*55;starPositions.push(Math.cos(a)*rr,yy,-65-Math.random()*90)}starsGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));const stars=new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0xd6e8e5,size:.28,transparent:true,opacity:.85}));commandCenter.add(stars);
+const roomMat=mat(0x17262a,.72,.35),floorMat=mat(0x263438,.65,.42),trimMat=mat(0x71827c,.45,.65),screenMat=new THREE.MeshStandardMaterial({color:0x123b4a,emissive:0x08718a,emissiveIntensity:1.1,metalness:.3,roughness:.3});
+function roomBox(w,h,d,m,x,y,z){return box(commandCenter,w,h,d,m,x,y,z)}
+roomBox(34,.7,28,floorMat,0,-.45,1);roomBox(34,.5,28,roomMat,0,9.4,1);roomBox(.7,10,28,roomMat,-17,4.5,1);roomBox(.7,10,28,roomMat,17,4.5,1);
+// Rear bulkhead is split to leave a broad panoramic viewport toward the carrier.
+roomBox(8,10,.7,roomMat,-13,4.5,-13);roomBox(8,10,.7,roomMat,13,4.5,-13);roomBox(18,2.1,.7,roomMat,0,8.95,-13);roomBox(18,.45,.7,trimMat,0,.25,-13);
+roomBox(18,.18,.25,trimMat,0,1.0,-12.72);roomBox(18,.18,.25,trimMat,0,7.95,-12.72);
+for(const x of [-8.8,8.8]){roomBox(.18,7,.35,trimMat,x,4.5,-12.7);roomBox(.35,8,.35,screenMat,x*1.7,4.5,-12.55)}
+// Structural ribs and ceiling lights create a large carrier-bridge interior.
+for(let z=-9;z<12;z+=5){for(const x of [-15.8,15.8])roomBox(.45,8,.65,trimMat,x,4.5,z)}
+for(let x=-12;x<=12;x+=6){roomBox(3,.12,.65,screenMat,x,9.05,2)}
+// Command pit, consoles, and holographic strategic galaxy.
+roomBox(12,.45,2.2,dark,0,.55,3);roomBox(10,.35,1.5,metal,0,.93,3);
+for(const x of [-4.2,-2.1,0,2.1,4.2]){roomBox(1.65,.16,.72,screenMat,x,1.18,2.85);roomBox(.08,.65,.08,gold,x,1.35,2.2)}
+const holo=new THREE.Group();holo.position.set(0,2.15,-.5);commandCenter.add(holo);
+const globe=new THREE.Mesh(new THREE.SphereGeometry(2.05,32,24),new THREE.MeshBasicMaterial({color:0x1b91b2,wireframe:true,transparent:true,opacity:.48}));holo.add(globe);
+for(const r of [2.55,3.05,3.55]){const tor=new THREE.Mesh(new THREE.TorusGeometry(r,.025,6,96),new THREE.MeshBasicMaterial({color:0x62d9e7,transparent:true,opacity:.75}));tor.rotation.x=Math.PI/2;holo.add(tor)}
+const holoCore=new THREE.Mesh(new THREE.SphereGeometry(.12,12,10),new THREE.MeshBasicMaterial({color:0xffd28a}));holo.add(holoCore);
+for(let i=0;i<12;i++){const a=i*Math.PI*2/12;const pin=new THREE.Mesh(new THREE.SphereGeometry(.075,8,8),new THREE.MeshBasicMaterial({color:i%3===0?0xffbd68:0x79e5ed}));pin.position.set(Math.cos(a)*2.75,.2*Math.sin(i*2),Math.sin(a)*2.75);holo.add(pin)}
+const holoLight=new THREE.PointLight(0x3abbd3,2.1,16);holoLight.position.set(0,4,-.5);commandCenter.add(holoLight);
+const commandGlow=new THREE.PointLight(0x8ab9bd,1.3,28);commandGlow.position.set(0,7,4);commandCenter.add(commandGlow);
+// Reuse the existing carrier model as the cinematic ship outside the command viewport.
+carrier.position.set(0,0,-52);carrier.rotation.y=0;carrier.scale.setScalar(1.7);titan.visible=false;tank.visible=false;
+const battleObjects=scene.children.filter(o=>o!==commandCenter&&o!==sun&&!(o instanceof THREE.HemisphereLight)&&o!==holoLight&&o!==commandGlow);
+for(const o of battleObjects)o.visible=false;
+carrier.visible=true;
+commandCenter.visible=true;holo.visible=true;ring.visible=false;marker.visible=false;document.querySelector('#hud').style.display='none';
+let introActive=true,introElapsed=0,menuReady=false;const introDuration=9.5;const introStartPos=new THREE.Vector3(0,7,-25),introEndPos=new THREE.Vector3(0,5.3,15);const introStartLook=new THREE.Vector3(0,4,-48),introEndLook=new THREE.Vector3(0,3.5,-4);
+camera.position.copy(introStartPos);camera.lookAt(introStartLook);target.copy(introEndLook);radius=66;azimuth=0;elevation=.78;
+const introUI=document.querySelector('#introLabel'),commandUI=document.querySelector('#commandUI');
+let sandboxMode=false;let selectedMap='basin';let selectedOpponentCount=2;let selectedDifficulty='standard';let selectedBattleSize='standard';
+function openMapSelect(){document.querySelector('#pagePanel').classList.remove('open');document.querySelector('#mapSelect').classList.add('open')}
+function closeMapSelect(){document.querySelector('#mapSelect').classList.remove('open')}
+for(const card of document.querySelectorAll('.mapCard'))card.addEventListener('click',()=>{selectedMap=card.dataset.map;for(const c of document.querySelectorAll('.mapCard'))c.classList.toggle('selected',c===card)});
+document.querySelector('#mapClose').onclick=()=>{closeMapSelect();commandUI.style.display='block'};
+document.querySelector('#mapBack').onclick=()=>{closeMapSelect();commandUI.style.display='block'};
+document.querySelector('#deployBattle').onclick=()=>{selectedOpponentCount=Number(document.querySelector('#aiCount').value);selectedDifficulty=document.querySelector('#aiDifficulty').value;selectedBattleSize=document.querySelector('#battleSize').value;closeMapSelect();enterBattle()};
+const armoryRoster=[
+ {name:'MacAllan-Class Carrier',type:'CAPITAL SHIP',role:'Mobile command carrier',brief:'Heavy spacecraft with carrier capacity and battleship-style protection.',health:1200,damage:34,range:24,speed:.045,equipment:'Armored tapered hull · layered ventral keel · recessed deployment bays · six aft propulsion units',detail:'The fleet\'s mobile command platform. Its current model includes a detailed underside, paired deployment bays, reinforced belly ribs, service panels, and six engines in two vertical columns. It hovers above the battlefield and provides heavy supporting fire.'},
+ {name:'Atlas Vanguard Titan',type:'ASSAULT TITAN',role:'Front-line generalist',brief:'Balanced armor, mobility, and direct-fire support.',health:300,damage:30,range:13,speed:.095,equipment:'Armored torso · articulated limbs · shoulder protection · primary arm cannon',detail:'A versatile frontline Titan designed to hold ground and support advancing formations. Balanced statistics make it the baseline for comparing other Titan frames.'},
+ {name:'Strider Recon Titan',type:'RECON TITAN',role:'Fast scout / flanker',brief:'Light frame with higher mobility and a smaller profile.',health:300,damage:30,range:13,speed:.095,equipment:'Lightweight frame · narrow armor profile · reconnaissance configuration',detail:'A lighter silhouette intended for scouting and flanking. It currently uses the shared Titan combat profile; its unique movement and weapon specialization can be expanded later.'},
+ {name:'Ogre Siege Titan',type:'HEAVY TITAN',role:'Heavy assault / defense',brief:'Bulky frame intended to anchor a battle line.',health:300,damage:30,range:13,speed:.095,equipment:'Heavy armor silhouette · reinforced shoulders · siege configuration',detail:'A heavy Titan variant built to represent a durable anchor for the formation. The current prototype gives it a distinct visual style; dedicated armor and weapon stats remain a future balancing pass.'},
+ {name:'Longbow Artillery Titan',type:'ARTILLERY TITAN',role:'Long-range fire support',brief:'Artillery-oriented silhouette for supporting allied advances.',health:300,damage:30,range:13,speed:.095,equipment:'Raised artillery assembly · reinforced upper frame · long-range role',detail:'A support-fire Titan with an artillery-themed model variant. It currently shares baseline Titan combat values, so its specialized range and weapon behavior still need implementation.'},
+ {name:'Aegis Support Titan',type:'SUPPORT TITAN',role:'Formation support',brief:'Support-oriented frame intended to protect nearby units.',health:300,damage:30,range:13,speed:.095,equipment:'Defensive frame styling · support configuration',detail:'A defensive support variant. Its model and roster identity are present; healing, shielding, and other dedicated support abilities are planned rather than active in this build.'},
+ {name:'Frontier Rifleman',type:'INFANTRY',role:'General-purpose infantry',brief:'Balanced frontline soldier for holding ground.',health:95,damage:13,range:10,speed:.105,equipment:'Armored field suit · rifle · tactical visor',detail:'The standard infantry unit. Affordable, reliable, and suited to capturing and holding battlefield positions.'},
+ {name:'Heavy Gunner',type:'HEAVY INFANTRY',role:'Sustained fire support',brief:'Armored soldier with a heavy automatic weapon.',health:155,damage:24,range:12,speed:.075,equipment:'Reinforced armor · heavy automatic weapon',detail:'A slower, tougher infantry specialist that delivers heavier sustained fire.'},
+ {name:'Rocket Specialist',type:'ANTI-ARMOR INFANTRY',role:'Heavy-target counter',brief:'Long-range specialist effective against armored targets.',health:110,damage:42,range:19,speed:.085,equipment:'Rocket launcher · reinforced field pack',detail:'A long-range specialist with high damage and a slower firing cadence.'},
+ {name:'Combat Medic',type:'SUPPORT INFANTRY',role:'Squad support',brief:'Light support soldier with a medical pack.',health:115,damage:8,range:8,speed:.11,equipment:'Medical pack · compact defense weapon',detail:'A support-oriented infantry unit. Its distinct healing behavior can be added in a future balancing pass.'},
+ {name:'Recon Scout',type:'RECON INFANTRY',role:'Fast reconnaissance',brief:'Fast, lightly armored scout with extended sight profile.',health:78,damage:11,range:13,speed:.16,equipment:'Light armor · sensor mast · scout rifle',detail:'A fast scout designed to reposition quickly and pressure distant targets.'},
+ {name:'Frontier Battle Tank',type:'ARMORED VEHICLE',role:'Ground assault',brief:'Tracked armored support vehicle for the Titan line.',health:220,damage:24,range:15,speed:.075,equipment:'Tracked chassis · armored hull · turret weapon',detail:'A conventional ground combat vehicle that accompanies the Titan force. It provides a smaller target and a different silhouette from the walking Titan frames.'},
+ {name:'Raider Tank',type:'HOSTILE VEHICLE',role:'Enemy armored unit',brief:'Opposing armored vehicle used by skirmish AI.',health:220,damage:12,range:15,speed:.07,equipment:'Armored chassis · hostile targeting profile',detail:'An enemy-controlled armored vehicle. It acquires nearby friendly units, advances into weapon range, and attacks automatically.'},
+ {name:'Raider Walker',type:'HOSTILE WALKER',role:'Enemy Titan-class walker',brief:'Opposing bipedal unit used by skirmish AI.',health:160,damage:12,range:15,speed:.07,equipment:'Walker frame · hostile targeting profile',detail:'An enemy walker used to test combat behavior and attack orders. It pursues the nearest friendly unit and fires when in range.'}
+];
+function openArmory(){const screen=document.querySelector('#armoryScreen');screen.classList.add('open');const grid=document.querySelector('#armoryGrid');grid.innerHTML='';armoryRoster.forEach((u,i)=>{const b=document.createElement('button');b.className='armCard'+(i===0?' selected':'');b.innerHTML='<div class="armType">'+u.type+'</div><div class="armName">'+u.name+'</div><div class="armBrief">'+u.brief+'</div>';b.addEventListener('click',()=>{grid.querySelectorAll('.armCard').forEach(c=>c.classList.remove('selected'));b.classList.add('selected');renderArmoryDetail(u)});grid.appendChild(b)});renderArmoryDetail(armoryRoster[0])}
+function renderArmoryDetail(u){const d=document.querySelector('#armoryDetail');d.innerHTML='<div class="armType">'+u.type+' · FIELD DOSSIER</div><h2>'+u.name+'</h2><span class="armTag">'+u.role+'</span><p>'+u.detail+'</p><p><b>Equipment profile:</b> '+u.equipment+'</p><div class="armStats"><div class="armStat"><b>'+u.health+'</b><span>BASE HEALTH</span></div><div class="armStat"><b>'+u.damage+'</b><span>BASE DAMAGE</span></div><div class="armStat"><b>'+u.range+'</b><span>WEAPON RANGE</span></div><div class="armStat"><b>'+u.speed.toFixed(3)+'</b><span>MOVEMENT FACTOR</span></div></div>'}
+document.querySelector('#armoryClose').addEventListener('click',()=>document.querySelector('#armoryScreen').classList.remove('open'));
+document.querySelector('#debugToggle').addEventListener('click',()=>document.querySelector('#debugScreen').classList.add('open'));
+document.querySelector('#debugClose').addEventListener('click',()=>document.querySelector('#debugScreen').classList.remove('open'));
+let lastDebugRefresh=0;function updateDebug(){const now=performance.now();if(now-lastDebugRefresh<500)return;lastDebugRefresh=now;const aliveF=friendlyUnits.filter(u=>u.visible&&u.userData.alive!==false),aliveE=enemyUnits.filter(u=>u.visible&&u.userData.alive!==false);document.querySelector('#dbgFriendly').textContent=aliveF.length;document.querySelector('#dbgHostile').textContent=aliveE.length;document.querySelector('#dbgSelected').textContent=selected?selected.userData.kind:'None';document.querySelector('#dbgShots').textContent=projectiles.length;const lines=[...aliveF,...aliveE].map(u=>{const d=u.userData;const order=d.attackTarget?'ATTACK '+d.attackTarget.userData.kind:d.destination?'MOVE':'AUTONOMOUS';return d.kind+' | '+d.team+' | HP '+Math.round(d.health)+'/'+d.maxHealth+' | XYZ '+u.position.x.toFixed(1)+', '+u.position.y.toFixed(1)+', '+u.position.z.toFixed(1)+' | '+order}).join('\n');document.querySelector('#debugLog').textContent=lines||'No active units.'}
+function showPage(key){const pages={campaign:['CAMPAIGN','Select a story operation and deploy your forces across the Frontier. Campaign missions and the campaign-exclusive Armonda commander reward are planned for a later milestone.','CAMPAIGN NOT YET CONNECTED'],skirmish:['SKIRMISH','Choose a battlefield, set the AI force size and difficulty, then deploy into the 3D theater.','SELECT BATTLEFIELD'],multiplayer:['MULTIPLAYER','Online matches require a dedicated game server and synchronized player sessions.','COMING IN A FUTURE BUILD'],space:['SPACE BATTLES','Command capital ships, carrier groups, and fighter squadrons in orbital combat.','SPACE BATTLE MODE PLANNED'],armory:['ARMORY','Open the fleet equipment registry to inspect modeled Titans, the MacAllan carrier, and ground vehicles.','OPEN FLEET ARMORY'],options:['OPTIONS','Graphics, audio, camera, and control settings will live here.','OPTIONS IN DEVELOPMENT']};const v=pages[key];document.querySelector('#pageTitle').textContent=v[0];document.querySelector('#pageText').textContent=v[1];document.querySelector('#pageAction').textContent=v[2];document.querySelector('#pagePanel').classList.add('open');document.querySelector('#pageBack').style.display='inline-block';document.querySelector('#pageAction').onclick=(e)=>{e.preventDefault();e.stopPropagation();if(key==='skirmish')openMapSelect();else if(key==='armory'){document.querySelector('#pagePanel').classList.remove('open');openArmory()}else toast(v[2])}}
+for(const b of document.querySelectorAll('.commandNav button[data-page]'))b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showPage(b.dataset.page)});
+document.querySelector('#quickStart').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();sandboxMode=false;openMapSelect()});
+
+document.querySelector('#sandboxStart').addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();sandboxMode=true;
+ document.querySelector('#pagePanel').classList.remove('open');
+ openMapSelect();
+ toast('SANDBOX CONFIGURED · INFINITE SUPPLIES · NO ENEMY AI');
+});
+
+document.querySelector('#pageBack').onclick=()=>document.querySelector('#pagePanel').classList.remove('open');
+document.querySelector('#commandUI').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b){e.preventDefault();showPage(b.dataset.page)}});
+function revealCommand(){if(menuReady)return;menuReady=true;introUI.style.opacity='0';setTimeout(()=>introUI.style.display='none',1450);commandUI.style.display='block';toast('Command bridge online · Fleet standing by')}
+function applySkirmishSetup(){matchFinished=false;document.querySelector('#matchResult').style.display='none';passageActive=false;passageGroup.visible=false;playerBase.clear();enemyBase.clear();playerBuildCount=0;playerSupplies=sandboxMode?999999999:1200;buildMapDressing(selectedMap);passageGroup.visible=selectedMap==='passage';enemyBase.visible=!sandboxMode;playerBase.visible=true;buildPlayerStarterBase();if(!sandboxMode)buildEnemyBase();const desired=sandboxMode?0:selectedOpponentCount*(selectedBattleSize==='large'?3:2);while(enemyUnits.length<desired){const i=enemyUnits.length;const e=makeEnemyUnit(i%2?'Raider Walker':'Raider Tank',i%2?(-25-i*2):(25+i*2),-20+(i*5%32));enemyUnits.push(e);units.push(e);battleObjects.push(e);scene.add(e)}const mult=selectedDifficulty==='easy'?.72:selectedDifficulty==='hard'?1.38:1;for(const e of enemyUnits){e.userData.damage=Math.round(12*mult);e.userData.speed=.07*(selectedDifficulty==='hard'?1.18:selectedDifficulty==='easy'?.85:1);e.userData.health=Math.round(e.userData.maxHealth*mult);e.userData.maxHealth=Math.round((e.userData.kind==='Raider Tank'?220:160)*mult);e.userData.health=e.userData.maxHealth;e.visible=enemyUnits.indexOf(e)<desired;e.userData.alive=e.visible;e.userData.cooldown=.4;e.position.set(MAP_SCALE*(selectedMap==='passage'?((enemyUnits.indexOf(e)%2)?9:-9):(e.userData.kind==='Raider Tank'?13+enemyUnits.indexOf(e)*2:-12-enemyUnits.indexOf(e)*2)),0,MAP_SCALE*(selectedMap==='passage'?-33-(enemyUnits.indexOf(e)%3)*2:-13+(enemyUnits.indexOf(e)*7%28)))}toast('THEATER: '+({basin:'FRONTIER BASIN',ash:'ASHEN DIVIDE',frost:'FROSTLINE EXPANSE',foundry:'IRONFALL FOUNDRY',passage:'GALACTIC PASSAGEWAY',asteroid:'SHATTERED ASTEROID BELT',drydock:'ORBITAL SHIPYARD DRYDOCK',nebula:'NEBULA ION STORM',gravity:'TWIN-SUN GRAVITY WELL',canyon:'CANYON LANDING ZONE',archipelago:'ARCHIPELAGO NAVAL STRAIT'}[selectedMap])+' · AI '+selectedDifficulty.toUpperCase())}
+function enterBattle(){introActive=false;dustField.visible=true;applySkirmishSetup();commandUI.style.display='none';commandCenter.visible=false;for(const o of battleObjects)o.visible=true;for(const u of friendlyUnits){u.visible=true;u.userData.alive=true}carrier.position.copy(selectedMap==='passage'?new THREE.Vector3(-14*MAP_SCALE,7.4,24*MAP_SCALE):battleStart.carrier.clone().multiply(new THREE.Vector3(MAP_SCALE,1,MAP_SCALE)));carrier.scale.copy(battleStart.carrierScale);carrierHoverShadow.visible=true;carrier.rotation.y=0;titan.position.copy(selectedMap==='passage'?new THREE.Vector3(-7*MAP_SCALE,0,24*MAP_SCALE):battleStart.titan.clone().multiply(new THREE.Vector3(MAP_SCALE,1,MAP_SCALE)));tank.position.copy(selectedMap==='passage'?new THREE.Vector3(7*MAP_SCALE,0,27*MAP_SCALE):battleStart.tank.clone().multiply(new THREE.Vector3(MAP_SCALE,1,MAP_SCALE)));if(selectedMap!=='passage'){for(const u of friendlyUnits){if(u!==carrier&&u!==titan&&u!==tank){u.position.x*=MAP_SCALE;u.position.z*=MAP_SCALE}}}if(selectedMap==='passage'){scoutTitan.position.set(-13*MAP_SCALE,0,31*MAP_SCALE);heavyTitan.position.set(-4*MAP_SCALE,0,33*MAP_SCALE);artilleryTitan.position.set(4*MAP_SCALE,0,33*MAP_SCALE);supportTitan.position.set(13*MAP_SCALE,0,31*MAP_SCALE);for(let i=0;i<5;i++){const u=[rifleSquad,heavyGunner,rocketSpecialist,combatMedic,reconScout][i];u.position.set((-10+i*4)*MAP_SCALE,0,(17+(i%2)*3)*MAP_SCALE)}}titan.visible=true;tank.visible=true;target.set(0,2,18*MAP_SCALE);radius=68;azimuth=Math.PI/4;elevation=.92;updateCamera();document.querySelector('#hud').style.display='flex';updateResources();updateForceCount();resize();toast('3D battlefield loaded · '+(selectedMap||'FRONTIER BASIN').toUpperCase())}
+document.querySelector('#home').onclick=()=>{dustField.visible=false;document.querySelector('#debugScreen').classList.remove('open');document.querySelector('#armoryScreen').classList.remove('open');document.querySelector('#hud').style.display='none';closeMapSelect();commandUI.style.display='block';commandCenter.visible=true;passageGroup.visible=false;enemyBase.visible=false;playerBase.visible=false;for(const o of battleObjects)o.visible=false;carrier.visible=true;carrier.position.set(0,0,-52);carrier.rotation.y=0;carrier.scale.setScalar(1.7);carrierHoverShadow.visible=false;titan.visible=false;tank.visible=false;camera.position.set(0,5.3,15);camera.lookAt(0,3.5,-4);revealCommand()};
+// Skirmish is the first connected menu action; the other entries have honest development-status panels.
+
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
+window.__gf3dReady=true;
+
+// Compact Art-of-War-style command dock: orders, camera and construction are separate tabs.
+(()=>{const dock=document.querySelector('#controls');if(!dock)return;const tabbar=document.createElement('div');tabbar.className='awTabs';tabbar.innerHTML='<button type="button" data-tab="orders" class="active">ORDERS</button><button type="button" data-tab="troops">TROOPS</button><button type="button" data-tab="camera">CAMERA</button><button type="button" data-tab="build">BUILD</button>';dock.prepend(tabbar);const all=[...dock.children];for(const el of all){if(el===tabbar)continue;if(el.matches('[data-build]'))el.dataset.section='build';else if(el.matches('[data-troop]')||el.matches('[data-section="troops"]'))el.dataset.section='troops';else if(el.matches('button')&&['rotate','zoomIn','zoomOut','panLeft','panUp','panDown','panRight'].includes(el.id))el.dataset.section='camera';else if(el.matches('button')&&['groupSelect','move','attack'].includes(el.id))el.dataset.section='orders';else if(el.tagName==='DIV')el.style.display='none';}dock.dataset.active='orders';tabbar.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;dock.dataset.active=b.dataset.tab;tabbar.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));});})();
+function animateUnitMotion(u,dt,now){
+ const d=u.userData||{};const hasOrder=!!d.destination||!!d.attackTarget;
+ const targetDistance=d.attackTarget?Math.hypot(d.attackTarget.position.x-u.position.x,d.attackTarget.position.z-u.position.z):Infinity;
+ const moving=!!d.destination||(!!d.attackTarget&&targetDistance>(d.range||10)*.82);
+ if((d.unitClass==='infantry'||d.unitClass==='titan')&&d.walkParts){
+  d.walkPhase=(d.walkPhase||0)+(moving?dt*(d.unitClass==='titan'?5.2:9):dt*1.5);
+  const swing=moving?Math.sin(d.walkPhase)*(d.unitClass==='titan'?.34:.48):0;
+  d.walkParts.legs.forEach((part,i)=>{part.rotation.x=(i===0?1:-1)*swing});
+  if(d.walkParts.arms)d.walkParts.arms.forEach((part,i)=>{part.rotation.x=(i===0?-1:1)*swing*.55});
+  u.position.y=d.unitClass==='infantry'&&moving?Math.abs(Math.sin(d.walkPhase*2))*.035:0;
+ }else if(d.unitClass==='vehicle'){
+  if(moving){d.motionPhase=(d.motionPhase||0)+dt*10;u.position.y=Math.sin(d.motionPhase)*.018;
+   if(d.wheels)d.wheels.forEach(w=>w.rotation.x+=dt*8);
+  }else u.position.y=0;
+ }else if(d.unitClass==='air'){
+  d.flightPhase=(d.flightPhase||0)+dt*2.4;u.position.y+=(Math.sin(d.flightPhase)*.025-u.position.y+(d.baseFlightY||u.position.y))*.02;
+  if(moving)u.rotation.z=Math.sin(now*2.2)*.09;else u.rotation.z*=.94;
+ }else if(d.unitClass==='capitalShip'){
+  u.position.y=(d.baseFlightY||8.1)+Math.sin(now*.8+u.position.x*.01)*.16;
+ }
+ if(d.rotor)d.rotor.rotation.y+=dt*8;
+}
+
+function updateSupportAI(dt){
+ for(const medic of friendlyUnits){if(!medic.visible||medic.userData.alive===false)continue;const kind=medic.userData.kind||'';const isMedic=kind==='Combat Medic';const isSupport=kind==='Aegis Support Titan'||kind==='Aegis Shield / Repair Crawler';if(!isMedic&&!isSupport)continue;
+  medic.userData.healClock=(medic.userData.healClock||0)+dt;if(medic.userData.healClock<1.15)continue;medic.userData.healClock=0;
+  const radius=isMedic?7:11;const candidates=friendlyUnits.filter(u=>u!==medic&&u.visible&&u.userData.alive!==false&&u.userData.health<u.userData.maxHealth&&(isMedic?u.userData.unitClass==='infantry':u.userData.unitClass!=='capitalShip'));
+  candidates.sort((a,b)=>Math.hypot(a.position.x-medic.position.x,a.position.z-medic.position.z)-Math.hypot(b.position.x-medic.position.x,b.position.z-medic.position.z));
+  const target=candidates.find(u=>Math.hypot(u.position.x-medic.position.x,u.position.z-medic.position.z)<=radius);if(target){target.userData.health=Math.min(target.userData.maxHealth,target.userData.health+(isMedic?12:18));setHealth(target);medic.userData.healGlow=(medic.userData.healGlow||0)+1;}
+ }
+}
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);if(!dragging&&touchPoints.size===0&&(Math.abs(panVelocityX)+Math.abs(panVelocityY)>.08)){panCamera(panVelocityX,panVelocityY);const damping=Math.pow(.91,dt*60);panVelocityX*=damping;panVelocityY*=damping;}if(introActive){introElapsed=Math.min(introDuration,introElapsed+dt);const t=introElapsed/introDuration;const ease=t*t*(3-2*t);camera.position.lerpVectors(introStartPos,introEndPos,ease);const look=new THREE.Vector3().lerpVectors(introStartLook,introEndLook,ease);camera.lookAt(look);if(introElapsed>=introDuration){introActive=false;revealCommand()}}holo.rotation.y+=dt*.16;globe.rotation.y-=dt*.12;
+ // The MacAllan stays airborne above the battlefield; the soft ground shadow
+ // tracks its position while its six engine cores pulse subtly.
+ if(!commandCenter.visible&&carrier.visible){carrier.position.y=battleStart.carrier.y+Math.sin(clock.elapsedTime*1.15)*.22;carrierHoverShadow.visible=true;carrierHoverShadow.position.x=carrier.position.x;carrierHoverShadow.position.z=carrier.position.z;carrierHoverShadow.material.opacity=.34+Math.sin(clock.elapsedTime*1.15)*.045}else{carrierHoverShadow.visible=false}
+ // Friendly units execute their queued move and attack orders autonomously.
+ for(const u of friendlyUnits){if(!u.visible)continue;animateUnitMotion(u,dt,clock.elapsedTime);if(u.userData.unitClass==='capitalShip'){u.position.y=8.1+Math.sin(clock.elapsedTime*1.05+u.position.x*.013)*.20;}u.userData.cooldown=Math.max(0,u.userData.cooldown-dt);const targetUnit=u.userData.attackTarget;
+  if(targetUnit&&(!targetUnit.visible||targetUnit.userData.health<=0)){u.userData.attackTarget=null;}
+  const targetNow=u.userData.attackTarget;
+  if(targetNow){const dx=targetNow.position.x-u.position.x,dz=targetNow.position.z-u.position.z,dist=Math.hypot(dx,dz);if(dist>(u.userData.range||10)*.82){const step=Math.min(dist-(u.userData.range||10)*.82,(u.userData.speed||.1)*dt*60);moveToward(u,targetNow.position,step)}else{u.rotation.y=Math.atan2(-(targetNow.position.x-u.position.x),-(targetNow.position.z-u.position.z));if(u.userData.cooldown<=0){fireShot(u,targetNow,0x75e6f0);damageUnit(targetNow,u.userData.damage||15);u.userData.cooldown=u.userData.fireRate||1}}}
+  else {const d=u.userData.destination;if(d){const dx=d.x-u.position.x,dz=d.z-u.position.z,dist=Math.hypot(dx,dz);if(dist<.18){u.position.x=d.x;u.position.z=d.z;delete u.userData.destination}else{const step=Math.min(dist,(u.userData.speed||.1)*dt*60);moveToward(u,d,step)}}else{
+   // Autonomous combat: units without a move/attack order seek the nearest
+   // visible hostile, advance into weapon range, and engage without prompting.
+   // A direct player movement order always takes priority over autonomous AI.
+   let threat=null,threatDist=Infinity;
+   for(const e of enemyUnits){if(!e.visible||e.userData.alive===false||e.userData.health<=0)continue;const d2=Math.hypot(e.position.x-u.position.x,e.position.z-u.position.z);if(d2<threatDist){threat=e;threatDist=d2}}
+   const acquireRadius=52*MAP_SCALE;
+   if(threat&&threatDist<=acquireRadius){
+    const sr=(u.userData.range||10)*.82;
+    if(threatDist>sr){const step=Math.min(threatDist-sr,(u.userData.speed||.1)*dt*60);moveToward(u,threat.position,step)}
+    else{u.rotation.y=Math.atan2(-(threat.position.x-u.position.x),-(threat.position.z-u.position.z));if(u.userData.cooldown<=0){fireShot(u,threat,0x75e6f0);damageUnit(threat,u.userData.damage||15);u.userData.cooldown=u.userData.fireRate||1}}
+   }else if(!sandboxMode){
+    const targets=enemyBase.children.filter(b=>b.visible&&b.userData.alive!==false);
+    let structure=targets.sort((a,b)=>Math.hypot(a.position.x-u.position.x,a.position.z-u.position.z)-Math.hypot(b.position.x-u.position.x,b.position.z-u.position.z))[0];
+    if(structure){const sd=Math.hypot(structure.position.x-u.position.x,structure.position.z-u.position.z),sr=u.userData.range||10;if(sd>sr*.82)moveToward(u,structure.position,Math.min(sd-sr*.82,(u.userData.speed||.1)*dt*60));else if(u.userData.cooldown<=0){u.rotation.y=Math.atan2(-(structure.position.x-u.position.x),-(structure.position.z-u.position.z));fireShot(u,structure,0x75e6f0);damageStructure(structure,u.userData.damage||15);u.userData.cooldown=u.userData.fireRate||1;}}
+   }
+  }}
+ }
+ // Hostile units acquire the nearest friendly unit and return fire when in range.
+ enemyBuildAI(dt);updateSupportAI(dt);
+ for(const e of enemyUnits){if(!e.visible)continue;animateUnitMotion(e,dt,clock.elapsedTime);e.userData.cooldown=Math.max(0,e.userData.cooldown-dt);e.userData.aiThink=(e.userData.aiThink||0)-dt;let nearest=e.userData.aiTarget,nearestDist=nearest&&nearest.visible?Math.hypot(nearest.position.x-e.position.x,nearest.position.z-e.position.z):Infinity;if(e.userData.aiThink<=0||!nearest||!nearest.visible||nearest.userData.health<=0){let bestScore=Infinity;nearest=null;for(const f of friendlyUnits){if(!f.visible||f.userData.health<=0||f.userData.alive===false)continue;const d=Math.hypot(f.position.x-e.position.x,f.position.z-e.position.z);const roleBias=f.userData.unitClass==='capitalShip'?1.22:f.userData.unitClass==='infantry'?.88:f.userData.unitClass==='vehicle'?.94:1;const score=d*roleBias;if(score<bestScore){bestScore=score;nearest=f;nearestDist=d}}e.userData.aiTarget=nearest;e.userData.aiThink=.8+Math.random()*.45;}if(nearest){nearestDist=Math.hypot(nearest.position.x-e.position.x,nearest.position.z-e.position.z);const range=e.userData.range||15;e.rotation.y=Math.atan2(-(nearest.position.x-e.position.x),-(nearest.position.z-e.position.z));if(nearestDist>range*.82){const step=Math.min(nearestDist-range*.82,(e.userData.speed||.07)*dt*60);moveToward(e,nearest.position,step)}else if(e.userData.cooldown<=0){fireShot(e,nearest,0xff6757);damageUnit(nearest,e.userData.damage||10);e.userData.cooldown=e.userData.fireRate||1.4}}else{const targets=playerBase.children.filter(b=>b.visible&&b.userData.alive!==false);let target=targets.sort((a,b)=>Math.hypot(a.position.x-e.position.x,a.position.z-e.position.z)-Math.hypot(b.position.x-e.position.x,b.position.z-e.position.z))[0];if(target){const d=Math.hypot(target.position.x-e.position.x,target.position.z-e.position.z),range=e.userData.range||15;if(d>range*.82)moveToward(e,target.position,Math.min(d-range*.82,(e.userData.speed||.07)*dt*60));else if(e.userData.cooldown<=0){fireShot(e,target,0xff6757);damageStructure(target,e.userData.damage||10);e.userData.cooldown=e.userData.fireRate||1.4;}}}}
+ // Move the small energy bolts to their targets and clean them up on arrival.
+ for(let i=projectiles.length-1;i>=0;i--){const p=projectiles[i];if(!p.target.visible){scene.remove(p.mesh);projectiles.splice(i,1);continue}const aim=p.target.position.clone();aim.y+=p.target.userData.team==='red'?2.1:2.0;const delta=aim.sub(p.mesh.position),dist=delta.length();if(dist<.65){scene.remove(p.mesh);projectiles.splice(i,1)}else p.mesh.position.add(delta.normalize().multiplyScalar(Math.min(dist,p.speed*dt*18)))}
+ if(selected){ring.position.set(selected.position.x,.14,selected.position.z)}if(dustField.visible){const a=dustGeo.attributes.position;for(let i=0;i<dustCount;i++){a.array[i*3]+=.012*dt*60;if(a.array[i*3]>92)a.array[i*3]=-92;a.array[i*3+1]+=(Math.sin(clock.elapsedTime+i)*.0008); }a.needsUpdate=true;}checkMatchResult();updateDebug();renderer.render(scene,camera)}animate();
+</script>
+
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js', {scope: '/', updateViaCache: 'none'})
+      .then(reg => { reg.update().catch(() => {}); setInterval(() => reg.update().catch(() => {}), 5 * 60 * 1000); })
+      .catch(err => console.warn('App update service unavailable:', err));
+  });
+}
+</script>
+</body>
+</html>
